@@ -8,6 +8,7 @@ import { ThemeProvider } from './context/ThemeContext'
 import { personalInfo } from './data/portfolio'
 import SEO from './components/layout/SEO'
 import IdentityPanel from './components/layout/IdentityPanel'
+import BackgroundOrbs from './components/layout/BackgroundOrbs'
 import Summary from './components/sections/Summary'
 
 
@@ -71,7 +72,9 @@ function App() {
           <SEO />
           <Analytics />
           <Toaster position="top-right" />
-          <div className="portfolio-shell min-h-screen bg-stone-100 text-stone-900 dark:bg-neutral-950 dark:text-neutral-100">
+          <div className="portfolio-shell relative isolate min-h-screen bg-stone-100 text-stone-900 dark:bg-neutral-950 dark:text-neutral-100">
+            <BackgroundOrbs />
+            <div aria-hidden="true" className="bg-pattern pointer-events-none fixed inset-0 -z-10 [mask-image:radial-gradient(ellipse_80%_70%_at_50%_40%,black,transparent)]" />
             <div className="mx-auto max-w-6xl px-4 py-4 pb-24 sm:px-6 sm:py-8 sm:pb-24 lg:grid lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-8 lg:px-8 lg:py-10">
               {memoizedIdentityPanel}
               <main className="mt-4 space-y-4 lg:mt-0">

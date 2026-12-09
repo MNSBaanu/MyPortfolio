@@ -19,7 +19,7 @@ export default function BriefSection({ id, title, heading, children }: BriefSect
           {title}
         </span>
         <h2 className="mt-2 text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">{heading}</h2>
-        <span className="mt-3 block h-1 w-10 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400" />
+        <span className="mt-3 block h-1 w-10 rounded-full bg-gradient-to-r from-emerald-600 to-green-400" />
       </header>
       {children}
     </section>
