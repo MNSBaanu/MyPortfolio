@@ -20,7 +20,11 @@ export default function Contact() {
   const [copied, setCopied] = useState<'email' | 'summary' | null>(null)
 
   const copy = async (text: string, what: 'email' | 'summary') => {
-    await navigator.clipboard.writeText(text)
+    try {
+      await navigator.clipboard.writeText(text)
+    } catch {
+      return
+    }
     if (what === 'summary') track('Summary Copied')
     setCopied(what)
     window.setTimeout(() => setCopied(null), 2000)

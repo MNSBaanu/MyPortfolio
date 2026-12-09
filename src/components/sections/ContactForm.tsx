@@ -102,9 +102,9 @@ export default function ContactForm() {
 
             toast.success('Message sent successfully! I\'ll get back to you soon.')
             setFormData({ name: '', email: '', message: '', botField: '' })
-        } catch (error: any) {
+        } catch (error) {
             // Log only generic/sanitized error messages to prevent exposing stack traces or API details
-            console.error('Failed to send email:', error?.message || 'Unknown error occurred')
+            console.error('Failed to send email:', (error as { message?: string; text?: string })?.message || (error as { text?: string })?.text || 'Unknown error occurred')
             toast.error('Failed to send message. Please try again later.')
         } finally {
             setIsSubmitting(false)

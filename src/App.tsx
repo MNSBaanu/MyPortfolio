@@ -85,15 +85,13 @@ function App() {
                   </Suspense>
                 </ErrorBoundary>
                 {memoizedSummary}
-                <ErrorBoundary>
-                  <Suspense fallback={<div className="h-32" />}>
-                    {memoizedExperience}
-                    {memoizedWork}
-                    {memoizedStack}
-                    {memoizedEducation}
-                    {memoizedContact}
-                  </Suspense>
-                </ErrorBoundary>
+                <Suspense fallback={<div className="h-32" />}>
+                  <ErrorBoundary>{memoizedExperience}</ErrorBoundary>
+                  <ErrorBoundary>{memoizedWork}</ErrorBoundary>
+                  <ErrorBoundary>{memoizedStack}</ErrorBoundary>
+                  <ErrorBoundary>{memoizedEducation}</ErrorBoundary>
+                  <ErrorBoundary>{memoizedContact}</ErrorBoundary>
+                </Suspense>
                 <p className="py-4 text-center text-xs text-stone-500 dark:text-neutral-500">
                   © {new Date().getFullYear()} {personalInfo.name}
                 </p>

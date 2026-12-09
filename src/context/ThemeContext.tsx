@@ -26,7 +26,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.classList.add(theme)
     document.documentElement.style.colorScheme = theme
     document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
-      meta.setAttribute('content', theme === 'dark' ? '#000000' : '#ffffff')
+      meta.setAttribute('content', theme === 'dark' ? '#0b0f0d' : '#f4f5f2')
     })
   }, [theme])
 

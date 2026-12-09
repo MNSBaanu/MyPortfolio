@@ -1,16 +1,16 @@
 import { Helmet } from 'react-helmet-async'
-import { personalInfo } from '../../data/portfolio'
+import { brief, experience, personalInfo } from '../../data/portfolio'
 
 export default function SEO() {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "MNSBaanu",
-    "alternateName": "Sahla Baanu",
-    "url": "https://mnsbaanu-portfolio.vercel.app",
-    "image": "https://mnsbaanu-portfolio.vercel.app/assets/brand/profile.webp",
-    "jobTitle": "Full Stack Developer",
-    "description": "Full Stack Developer specializing in MERN stack, React, Node.js, and modern web technologies",
+    "name": personalInfo.name,
+    "alternateName": personalInfo.fullName,
+    "url": personalInfo.website,
+    "image": `${personalInfo.website}${personalInfo.profileImage}`,
+    "jobTitle": experience[0].title,
+    "description": personalInfo.description,
     "email": personalInfo.email,
     "telephone": personalInfo.phone,
     "address": {
@@ -27,17 +27,7 @@ export default function SEO() {
       "name": "ICBT Kandy",
       "sameAs": "https://www.icbt.lk"
     },
-    "knowsAbout": [
-      "JavaScript",
-      "TypeScript",
-      "React",
-      "Node.js",
-      "MongoDB",
-      "Express.js",
-      "Full Stack Development",
-      "Web Development",
-      "MERN Stack"
-    ]
+    "knowsAbout": [...new Set(brief.stack.flatMap((group) => group.items))]
   }
 
   return (

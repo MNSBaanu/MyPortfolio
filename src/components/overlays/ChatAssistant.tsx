@@ -43,6 +43,12 @@ const ChatAssistant = ({ open, onClose }: ChatAssistantProps) => {
   useDialog(dialogRef, onClose, open)
 
   useEffect(() => {
+    if (!open) return
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = '' }
+  }, [open])
+
+  useEffect(() => {
     const list = listRef.current
     if (list) list.scrollTop = list.scrollHeight
   }, [messages, isThinking, open])

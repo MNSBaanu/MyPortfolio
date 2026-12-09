@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { X, Download } from 'lucide-react'
 import { personalInfo, skills, projects, experience, education, certifications } from '../../data/portfolio'
 import { useEffect, useRef } from 'react'
@@ -33,11 +33,11 @@ export default function CVViewer({ isOpen, onClose }: CVViewerProps) {
     }
   }, [isOpen])
 
-  if (!isOpen) return null
-
-
   return createPortal(
+    <AnimatePresence>
+    {isOpen && (
     <motion.div
+      key="cv-overlay"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -191,7 +191,9 @@ export default function CVViewer({ isOpen, onClose }: CVViewerProps) {
 
         </div>
       </motion.div>
-    </motion.div>,
+    </motion.div>
+    )}
+    </AnimatePresence>,
     document.body
   )
 }

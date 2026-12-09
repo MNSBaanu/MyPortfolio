@@ -1,13 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Github, Globe, Heart, Send, X } from 'lucide-react'
+import { ArrowUpRight, Github, Globe, Heart, Pause, Play, Send, X } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { track } from '@vercel/analytics'
 import { brief, personalInfo, projectContext, projects } from '../../data/portfolio'
+import { usesTech } from '../../lib/tech'
 import BriefSection from '../layout/BriefSection'
-
-export const usesTech = (projectTech: string[], item: string) =>
-  projectTech.some((tech) => tech === item || (item === '.NET' && tech.includes('.NET')))
 
 const summaries = new Map(brief.projectSummaries.map((summary) => [summary.title, summary]))
 
@@ -213,9 +211,11 @@ export default function Work({ techFilter, onClearFilter }: WorkProps) {
   const [hovered, setHovered] = useState(false)
   const [expanded, setExpanded] = useState(false)
   const [inView, setInView] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const [userPaused, setUserPaused] = useState(false)
   const [reduceMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const autoPlay = !reduceMotion && shown.length > 1
-  const paused = hovered || expanded || !inView
+  const paused = userPaused || hovered || focused || expanded || !inView
   const sectionRef = useRef<HTMLDivElement>(null)
   const stripRef = useRef<HTMLUListElement>(null)
   const touchStart = useRef<{ x: number; y: number } | null>(null)
@@ -311,10 +311,24 @@ export default function Work({ techFilter, onClearFilter }: WorkProps) {
           ref={sectionRef}
           onPointerEnter={(event) => event.pointerType === 'mouse' && setHovered(true)}
           onPointerLeave={() => setHovered(false)}
+          onFocus={(event) => setFocused(event.target.matches(':focus-visible'))}
+          onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
         >
-          <div aria-hidden="true" className="mb-3 flex gap-1">
+          <div className="mb-3 flex items-center gap-2">
+          {autoPlay && (
+            <button
+              type="button"
+              onClick={() => setUserPaused(!userPaused)}
+              aria-label={userPaused ? 'Play project slideshow' : 'Pause project slideshow'}
+              aria-pressed={userPaused}
+              className="shrink-0 rounded-full p-1 text-stone-500 hover:text-stone-900 dark:text-neutral-400 dark:hover:text-white"
+            >
+              {userPaused ? <Play size={14} /> : <Pause size={14} />}
+            </button>
+          )}
+          <div aria-hidden="true" className="flex flex-1 gap-1">
             {shown.map((project, i) => (
               <span key={project.title} className="h-[3px] flex-1 overflow-hidden rounded-full bg-stone-300/70 dark:bg-neutral-700">
                 <span
@@ -325,6 +339,7 @@ export default function Work({ techFilter, onClearFilter }: WorkProps) {
                 />
               </span>
             ))}
+          </div>
           </div>
           <ProjectPost
             key={active.title}

@@ -1,7 +1,7 @@
 import { Cloud } from 'lucide-react'
 import { brief, projects } from '../../data/portfolio'
 import BriefSection from '../layout/BriefSection'
-import { usesTech } from './Work'
+import { usesTech } from '../../lib/tech'
 
 // Pre-calculate project counts for each tech to avoid O(N * M) filtering on every render
 // This is a static lookup table since `projects` and `brief.stack` do not change at runtime.
@@ -15,36 +15,32 @@ brief.stack.forEach(group => {
 })
 
 const allTech = [...new Set(brief.stack.flatMap((group) => group.items))]
-const SIMPLE_ICONS = 'https://cdn.simpleicons.org'
-const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons'
-
-type AppIcon = { bg: string; simpleIcon?: string; devicon?: string; fg?: string }
+type AppIcon = { bg: string; icon?: string; invert?: boolean }
 
 const appIcons: Record<string, AppIcon> = {
-  'C#': { bg: '#68217A', devicon: 'csharp/csharp-plain' },
-  '.NET': { bg: '#512BD4', simpleIcon: 'dotnet' },
-  'Next.js': { bg: '#000000', simpleIcon: 'nextdotjs' },
-  'React Native': { bg: '#20232A', simpleIcon: 'react', fg: '61DAFB' },
+  'C#': { bg: '#68217A', icon: 'csharp', invert: true },
+  '.NET': { bg: '#512BD4', icon: 'dotnet' },
+  'Next.js': { bg: '#000000', icon: 'nextdotjs' },
+  'React Native': { bg: '#20232A', icon: 'react' },
   AWS: { bg: '#232F3E' },
-  Electron: { bg: '#47848F', simpleIcon: 'electron' },
-  TypeScript: { bg: '#3178C6', simpleIcon: 'typescript' },
-  React: { bg: '#20232A', simpleIcon: 'react', fg: '61DAFB' },
-  'Node.js': { bg: '#5FA04E', simpleIcon: 'nodedotjs' },
-  Express: { bg: '#2B2B2B', simpleIcon: 'express' },
-  'Tailwind CSS': { bg: '#0F172A', simpleIcon: 'tailwindcss', fg: '38BDF8' },
-  'SQL Server': { bg: '#CC2927', devicon: 'microsoftsqlserver/microsoftsqlserver-plain' },
-  MongoDB: { bg: '#001E2B', simpleIcon: 'mongodb', fg: '00ED64' },
-  MySQL: { bg: '#4479A1', simpleIcon: 'mysql' },
-  Supabase: { bg: '#1C1C1C', simpleIcon: 'supabase', fg: '3ECF8E' },
-  Firebase: { bg: '#FF8F00', simpleIcon: 'firebase' },
-  SQLite: { bg: '#003B57', simpleIcon: 'sqlite' },
+  Electron: { bg: '#47848F', icon: 'electron' },
+  TypeScript: { bg: '#3178C6', icon: 'typescript' },
+  React: { bg: '#20232A', icon: 'react' },
+  'Node.js': { bg: '#5FA04E', icon: 'nodedotjs' },
+  Express: { bg: '#2B2B2B', icon: 'express' },
+  'Tailwind CSS': { bg: '#0F172A', icon: 'tailwindcss' },
+  'SQL Server': { bg: '#CC2927', icon: 'microsoftsqlserver', invert: true },
+  MongoDB: { bg: '#001E2B', icon: 'mongodb' },
+  MySQL: { bg: '#4479A1', icon: 'mysql' },
+  Supabase: { bg: '#1C1C1C', icon: 'supabase' },
+  Firebase: { bg: '#FF8F00', icon: 'firebase' },
+  SQLite: { bg: '#003B57', icon: 'sqlite' },
 }
 
 function TechLogo({ name }: { name: string }) {
   const icon = appIcons[name]
   const imgClass = 'h-9 w-9 shrink-0'
-  if (icon?.simpleIcon) return <img src={`${SIMPLE_ICONS}/${icon.simpleIcon}/${icon.fg ?? 'white'}`} alt="" width={36} height={36} loading="lazy" className={imgClass} />
-  if (icon?.devicon) return <img src={`${DEVICON}/${icon.devicon}.svg`} alt="" width={36} height={36} loading="lazy" className={`${imgClass} brightness-0 invert`} />
+  if (icon?.icon) return <img src={`/assets/stack/${icon.icon}.svg`} alt="" width={36} height={36} loading="lazy" className={`${imgClass} ${icon.invert ? 'brightness-0 invert' : ''}`} />
   return <Cloud size={34} aria-hidden="true" className="shrink-0" style={{ color: '#FF9900' }} />
 }
 
@@ -80,7 +76,7 @@ export default function Stack({ activeTech, onSelectTech }: StackProps) {
                   {tile}
                 </button>
               ) : (
-                <div className="flex flex-col items-center gap-1.5">{tile}</div>
+                <div title={`${item} is not used in the listed projects`} className="flex flex-col items-center gap-1.5 opacity-60">{tile}</div>
               )}
             </li>
           )

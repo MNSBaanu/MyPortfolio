@@ -43,6 +43,9 @@ function preloadFonts(): Plugin {
 }
 
 export default defineConfig({
+  define: {
+    __BUILD_DATE__: JSON.stringify(new Date().toISOString()),
+  },
   css: {
     postcss: {
       plugins: [tailwindcss(), autoprefixer()],
@@ -58,9 +61,9 @@ export default defineConfig({
       manifest: {
         name: 'MNSBaanu Portfolio',
         short_name: 'MNSBaanu',
-        description: 'Full Stack Developer Portfolio - MNSBaanu',
-        theme_color: '#080808',
-        background_color: '#000000',
+        description: 'Junior Software Engineer Portfolio - MNSBaanu',
+        theme_color: '#0b0f0d',
+        background_color: '#0b0f0d',
         display: 'standalone',
         icons: [
           {

@@ -16,7 +16,7 @@ const briefSections = [
 
 const kandyTime = () => new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Colombo' })
 
-const updated = new Date().toLocaleString('en-US', { month: 'short', year: 'numeric' })
+const updated = new Date(__BUILD_DATE__).toLocaleString('en-US', { month: 'short', year: 'numeric' })
 
 const linkClass =
   'flex items-center justify-center gap-2 rounded-xl border border-stone-200 px-3 py-2.5 text-sm font-medium text-stone-700 transition-colors hover:border-stone-900 hover:text-stone-900 dark:border-neutral-700 dark:text-neutral-300 dark:hover:border-neutral-300 dark:hover:text-white'
@@ -40,6 +40,8 @@ function LocalTime() {
 export default function IdentityPanel({ chatOpen, onToggleChat }: IdentityPanelProps) {
   const { theme, toggleTheme } = useTheme()
   const [showCV, setShowCV] = useState(false)
+  const [cvLoaded, setCvLoaded] = useState(false)
+  const openCV = () => { setCvLoaded(true); setShowCV(true) }
   const [showBar, setShowBar] = useState(false)
   const actionsRef = useRef<HTMLDivElement>(null)
   const role = experience[0]
@@ -109,7 +111,7 @@ export default function IdentityPanel({ chatOpen, onToggleChat }: IdentityPanelP
 
         <div ref={actionsRef} className="mt-6 grid grid-cols-2 gap-2">
           <button
-            onClick={() => setShowCV(true)}
+            onClick={openCV}
             className="col-span-2 flex items-center justify-center gap-2 rounded-xl bg-stone-900 px-4 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-85 dark:bg-white dark:text-black"
           >
             <FileText size={16} />
@@ -160,7 +162,7 @@ export default function IdentityPanel({ chatOpen, onToggleChat }: IdentityPanelP
       >
         <div className="mx-auto flex max-w-md gap-2">
           <button
-            onClick={() => setShowCV(true)}
+            onClick={openCV}
             tabIndex={showBar ? 0 : -1}
             className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-stone-900 px-4 py-3 text-sm font-semibold text-white dark:bg-white dark:text-black"
           >
@@ -183,7 +185,7 @@ export default function IdentityPanel({ chatOpen, onToggleChat }: IdentityPanelP
         </div>
       </div>
 
-      {showCV && (
+      {cvLoaded && (
         <Suspense fallback={null}>
           <CVViewer isOpen={showCV} onClose={() => setShowCV(false)} />
         </Suspense>
