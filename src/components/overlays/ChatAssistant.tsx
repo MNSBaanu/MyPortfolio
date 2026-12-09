@@ -127,7 +127,7 @@ const ChatAssistant = ({ open, onClose }: ChatAssistantProps) => {
               </div>
               <div>
                 <h2 className="text-sm font-bold text-stone-900 dark:text-white">Ask about {personalInfo.name}</h2>
-                <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-stone-500 dark:text-neutral-400">AI assistant</p>
+                <p className="text-[10px] uppercase tracking-[0.15em] text-stone-500 dark:text-neutral-400">AI assistant</p>
               </div>
             </div>
             <div className="flex items-center gap-1">
@@ -162,7 +162,7 @@ const ChatAssistant = ({ open, onClose }: ChatAssistantProps) => {
             )}
             {messages.length === 1 && (
               <div className="space-y-2 pt-1">
-                <p className="px-1 font-mono text-[10px] uppercase tracking-[0.15em] text-stone-500 dark:text-neutral-400">Try asking</p>
+                <p className="px-1 text-[10px] uppercase tracking-[0.15em] text-stone-500 dark:text-neutral-400">Try asking</p>
                 <div className="grid gap-2 sm:grid-cols-3">
                   {suggestions.map((suggestion) => (
                     <button
@@ -180,7 +180,7 @@ const ChatAssistant = ({ open, onClose }: ChatAssistantProps) => {
 
           {jdMode ? (
             <form onSubmit={(event) => { event.preventDefault(); askMatch() }} className="border-t border-stone-200 p-3 sm:px-6 sm:py-4 dark:border-neutral-800">
-              <label htmlFor="job-description" className="mb-1 block font-mono text-[10px] uppercase tracking-[0.15em] text-stone-500 dark:text-neutral-400">Job description</label>
+              <label htmlFor="job-description" className="mb-1 block text-[10px] uppercase tracking-[0.15em] text-stone-500 dark:text-neutral-400">Job description</label>
               <textarea
                 id="job-description"
                 value={jd}

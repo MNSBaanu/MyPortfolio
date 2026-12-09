@@ -7,7 +7,7 @@ export default function Experience() {
   const [company, place] = current.company.split(' - ')
 
   return (
-    <BriefSection id="experience" index="02" title="Experience">
+    <BriefSection id="experience" title="Experience" heading="My journey">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h3 className="text-xl font-semibold tracking-tight">{company}</h3>
         <span className="text-sm text-stone-500 dark:text-neutral-400">{place} · {current.type}</span>
@@ -19,7 +19,7 @@ export default function Experience() {
             <span
               className={`absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full border-2 ${i === 0 ? 'border-emerald-500 bg-emerald-500' : 'border-stone-300 bg-white dark:border-neutral-600 dark:bg-neutral-900'}`}
             />
-            <p className="font-mono text-xs text-stone-500 dark:text-neutral-500">{role.period}</p>
+            <p className="text-xs text-stone-500 dark:text-neutral-500">{role.period}</p>
             <p className="font-medium">{role.title}</p>
           </li>
         ))}
@@ -34,7 +34,7 @@ export default function Experience() {
 
       <ul className="mt-5 flex flex-wrap gap-2">
         {current.tech?.map((tech) => (
-          <li key={tech} className="rounded-md border border-stone-200 px-2 py-1 font-mono text-xs text-stone-600 dark:border-neutral-700 dark:text-neutral-300">
+          <li key={tech} className="rounded-md border border-stone-200 px-2 py-1 text-xs text-stone-600 dark:border-neutral-700 dark:text-neutral-300">
             {tech}
           </li>
         ))}
@@ -43,7 +43,7 @@ export default function Experience() {
       <div className="mt-8 border-t border-dashed border-stone-200 pt-6 dark:border-neutral-800">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h3 className="text-lg font-semibold tracking-tight">{independent.title}</h3>
-          <span className="font-mono text-xs text-stone-500 dark:text-neutral-500">{independent.period}</span>
+          <span className="text-xs text-stone-500 dark:text-neutral-500">{independent.period}</span>
         </div>
         <p className="text-sm text-stone-500 dark:text-neutral-400">{independent.company}</p>
         <p className="mt-3 max-w-2xl leading-relaxed text-stone-600 dark:text-neutral-400">{brief.independentSummary}</p>

@@ -27,10 +27,10 @@ export default function Contact() {
   }
 
   return (
-    <BriefSection id="contact" index="06" title="Contact">
+    <BriefSection id="contact" title="Contact" heading="Say hello">
       <div className="grid gap-8 md:grid-cols-2">
         <div>
-          <p className="text-3xl font-semibold tracking-tight">Let&apos;s build something useful.</p>
+          <p className="text-lg font-medium leading-snug text-stone-700 sm:text-xl dark:text-neutral-200">Let&apos;s build something useful.</p>
           <p className="mt-2 text-stone-600 dark:text-neutral-400">
             Have a software engineering opportunity or a project in mind? Tell me what you&apos;re working on and let&apos;s connect.
           </p>

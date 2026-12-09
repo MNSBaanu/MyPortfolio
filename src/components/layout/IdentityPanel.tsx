@@ -56,7 +56,7 @@ export default function IdentityPanel({ chatOpen, onToggleChat }: IdentityPanelP
     <aside className="lg:sticky lg:top-10 lg:self-start">
       <div className="identity-card rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 dark:border-neutral-800 dark:bg-neutral-900">
         <div className="flex items-center justify-between">
-          <div className="font-mono uppercase">
+          <div className="uppercase">
             <p className="text-[11px] tracking-[0.2em] text-stone-500 dark:text-neutral-400">Portfolio</p>
             <p className="mt-0.5 text-[10px] tracking-[0.15em] text-stone-400 dark:text-neutral-500">Updated {updated}</p>
           </div>
@@ -75,7 +75,7 @@ export default function IdentityPanel({ chatOpen, onToggleChat }: IdentityPanelP
             alt={personalInfo.name}
             width={72}
             height={72}
-            fetchPriority="high"
+            {...{ fetchpriority: 'high' }}
             className="h-[72px] w-[72px] shrink-0 rounded-2xl bg-stone-100 object-cover dark:bg-neutral-800"
           />
           <div className="min-w-0">
@@ -136,7 +136,7 @@ export default function IdentityPanel({ chatOpen, onToggleChat }: IdentityPanelP
                   href={`#${section.id}`}
                   className="flex items-baseline gap-3 rounded-lg px-2 py-1 text-sm text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white"
                 >
-                  <span className="font-mono text-xs text-stone-400 dark:text-neutral-500">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-xs text-stone-400 dark:text-neutral-500">{String(i + 1).padStart(2, '0')}</span>
                   {section.title}
                 </a>
               </li>

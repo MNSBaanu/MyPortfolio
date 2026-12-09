@@ -20,11 +20,11 @@ type StackProps = {
 
 export default function Stack({ activeTech, onSelectTech }: StackProps) {
   return (
-    <BriefSection id="stack" index="04" title="Stack">
+    <BriefSection id="stack" title="Stack" heading="What I use">
       <dl className="space-y-4">
         {brief.stack.map((group) => (
           <div key={group.label} className="grid gap-2 sm:grid-cols-[110px_1fr] sm:items-baseline">
-            <dt className="font-mono text-xs uppercase tracking-[0.15em] text-stone-500 dark:text-neutral-500">{group.label}</dt>
+            <dt className="text-xs uppercase tracking-[0.15em] text-stone-500 dark:text-neutral-500">{group.label}</dt>
             <dd className="flex flex-wrap gap-2">
               {group.items.map((item) => {
                 const count = techCounts.get(item) || 0
@@ -45,7 +45,7 @@ export default function Stack({ activeTech, onSelectTech }: StackProps) {
                     className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-sm font-medium transition-colors ${active ? 'bg-emerald-600 text-white' : 'bg-stone-100 hover:bg-emerald-50 hover:text-emerald-800 dark:bg-neutral-800 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-300'}`}
                   >
                     {item}
-                    <span className={`font-mono text-[10px] ${active ? 'text-emerald-100' : 'text-stone-400 dark:text-neutral-500'}`}>{count}</span>
+                    <span className={`text-[10px] ${active ? 'text-emerald-100' : 'text-stone-400 dark:text-neutral-500'}`}>{count}</span>
                   </button>
                 )
               })}

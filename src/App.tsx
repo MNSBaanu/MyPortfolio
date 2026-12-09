@@ -86,7 +86,7 @@ function App() {
                   {memoizedEducation}
                   {memoizedContact}
                 </Suspense>
-                <p className="py-4 text-center font-mono text-xs text-stone-500 dark:text-neutral-500">
+                <p className="py-4 text-center text-xs text-stone-500 dark:text-neutral-500">
                   © {new Date().getFullYear()} {personalInfo.name}
                 </p>
               </main>

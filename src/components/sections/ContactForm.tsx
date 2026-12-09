@@ -120,16 +120,16 @@ export default function ContactForm() {
             </div>
             <div className="grid gap-3">
                 <div>
-                    <label htmlFor="name" className="mb-1 block font-mono text-[10px] uppercase tracking-[0.15em] text-stone-500 dark:text-neutral-500">Name</label>
+                    <label htmlFor="name" className="mb-1 block text-[10px] uppercase tracking-[0.15em] text-stone-500 dark:text-neutral-500">Name</label>
                     <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} required maxLength={100} className="w-full rounded-lg border border-stone-200 bg-stone-50 px-3 py-2.5 text-base text-stone-900 outline-none transition-colors placeholder:text-stone-400 focus:border-stone-900 sm:text-sm dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus:border-neutral-300" placeholder="Your name" />
                 </div>
                 <div>
-                    <label htmlFor="email" className="mb-1 block font-mono text-[10px] uppercase tracking-[0.15em] text-stone-500 dark:text-neutral-500">Email</label>
+                    <label htmlFor="email" className="mb-1 block text-[10px] uppercase tracking-[0.15em] text-stone-500 dark:text-neutral-500">Email</label>
                     <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} required maxLength={100} className="w-full rounded-lg border border-stone-200 bg-stone-50 px-3 py-2.5 text-base text-stone-900 outline-none transition-colors placeholder:text-stone-400 focus:border-stone-900 sm:text-sm dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus:border-neutral-300" placeholder="you@company.com" />
                 </div>
             </div>
             <div>
-                <label htmlFor="message" className="mb-1 block font-mono text-[10px] uppercase tracking-[0.15em] text-stone-500 dark:text-neutral-500">Message</label>
+                <label htmlFor="message" className="mb-1 block text-[10px] uppercase tracking-[0.15em] text-stone-500 dark:text-neutral-500">Message</label>
                 <textarea id="message" name="message" value={formData.message} onChange={handleChange} required maxLength={2000} rows={4} className="w-full rounded-lg border border-stone-200 bg-stone-50 px-3 py-2.5 text-base text-stone-900 outline-none transition-colors placeholder:text-stone-400 focus:border-stone-900 sm:text-sm dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus:border-neutral-300 resize-none" placeholder="Tell me about the role or project, your goals, and timing." />
             </div>
             <button

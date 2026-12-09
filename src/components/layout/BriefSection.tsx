@@ -2,22 +2,24 @@ import type { ReactNode } from 'react'
 
 type BriefSectionProps = {
   id: string
-  index: string
   title: string
+  heading: string
   children: ReactNode
 }
 
-export default function BriefSection({ id, index, title, children }: BriefSectionProps) {
+export default function BriefSection({ id, title, heading, children }: BriefSectionProps) {
   return (
     <section
       id={id}
       className="brief-section scroll-mt-6 rounded-2xl border border-stone-200 bg-white p-5 sm:p-8 dark:border-neutral-800 dark:bg-neutral-900"
     >
-      <header className="mb-6 flex items-baseline gap-3 border-b border-dashed border-stone-200 pb-3 dark:border-neutral-800">
-        <span className="font-mono text-xs text-emerald-600 dark:text-emerald-400">{index}</span>
-        <h2 className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-stone-500 dark:text-neutral-400">
+      <header className="mb-7">
+        <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-400">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
           {title}
-        </h2>
+        </span>
+        <h2 className="mt-2 text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">{heading}</h2>
+        <span className="mt-3 block h-1 w-10 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400" />
       </header>
       {children}
     </section>

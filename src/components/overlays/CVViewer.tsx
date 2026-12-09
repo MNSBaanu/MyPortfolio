@@ -80,7 +80,7 @@ export default function CVViewer({ isOpen, onClose }: CVViewerProps) {
         </div>
 
         {/* CV Content */}
-        <div className="p-4 sm:p-6 md:p-8 bg-gray-50 text-gray-900" id="cv-content" style={{ fontFamily: 'Arial, sans-serif', fontSize: '11px', lineHeight: '1.4' }}>
+        <div className="p-4 sm:p-6 md:p-8 bg-gray-50 text-gray-900" id="cv-content" style={{ fontSize: '11px', lineHeight: '1.4' }}>
           {/* Header */}
           <div className="mb-3 sm:mb-4">
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black mb-1 sm:mb-2 uppercase tracking-wide">{personalInfo.name}</h1>
