@@ -2,9 +2,9 @@ import { useEffect } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 
 const orbs = [
-  { strength: 60, position: '-right-24 -top-24', size: 'h-[30rem] w-[30rem]', color: 'bg-emerald-300/50 dark:bg-emerald-500/20', drift: 'bg-orb-a' },
-  { strength: -45, position: '-bottom-32 -left-24', size: 'h-[26rem] w-[26rem]', color: 'bg-emerald-200/50 dark:bg-emerald-600/20', drift: 'bg-orb-b' },
-  { strength: 90, position: 'left-1/3 top-1/2', size: 'h-80 w-80', color: 'bg-green-300/40 dark:bg-green-500/15', drift: 'bg-orb-a [animation-delay:-7s]' },
+  { strength: 60, position: '-right-24 -top-24', size: 'h-[30rem] w-[30rem]', color: 'bg-slate-300/60 dark:bg-neutral-700/50', drift: 'bg-orb-a' },
+  { strength: -45, position: '-bottom-32 -left-24', size: 'h-[26rem] w-[26rem]', color: 'bg-gray-300/55 dark:bg-neutral-600/35', drift: 'bg-orb-b' },
+  { strength: 90, position: 'left-1/3 top-1/2', size: 'h-80 w-80', color: 'bg-slate-200/70 dark:bg-neutral-700/40', drift: 'bg-orb-a [animation-delay:-7s]' },
 ]
 
 export default function BackgroundOrbs() {

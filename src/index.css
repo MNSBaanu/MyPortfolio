@@ -122,10 +122,20 @@ textarea {
 }
 
 .portfolio-shell .identity-card,
-.portfolio-shell .brief-section {
-  border-color: var(--portfolio-line);
-  background: var(--portfolio-surface);
-  box-shadow: 0 2px 4px #15281d03, 0 12px 32px -24px #15281d30;
+.portfolio-shell .brief-section,
+.portfolio-shell .identity-card {
+  border-color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 40px -16px rgba(16, 40, 29, 0.22);
+}
+
+.dark .portfolio-shell .brief-section,
+.dark .portfolio-shell .identity-card {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(20, 25, 23, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 40px -16px rgba(0, 0, 0, 0.6);
 }
 
 .portfolio-shell .identity-card {

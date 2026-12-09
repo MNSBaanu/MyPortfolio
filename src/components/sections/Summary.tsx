@@ -13,7 +13,7 @@ export default function Summary() {
     <BriefSection id="summary" title="Summary" heading="Who I am">
       <p className="text-lg font-medium leading-snug text-stone-700 sm:text-xl dark:text-neutral-200">{brief.pitch}</p>
       <p className="mt-4 max-w-2xl leading-relaxed text-stone-600 dark:text-neutral-400">{brief.summary}</p>
-      <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-stone-200 bg-stone-200 sm:grid-cols-4 dark:border-neutral-800 dark:bg-neutral-800">
+      <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-stone-200 bg-stone-200 sm:grid-cols-4 dark:border-neutral-800 dark:bg-neutral-800">
         {facts.map((fact) => (
           <div key={fact.label} className="bg-stone-50 p-4 dark:bg-neutral-950">
             <dt className="text-[10px] uppercase tracking-[0.15em] text-stone-500 dark:text-neutral-500">{fact.label}</dt>
