@@ -94,12 +94,12 @@ export default defineConfig({
             }
           },
           {
-            urlPattern: /^https:\/\/cdn\.jsdelivr\.net\/.*/i,
+            urlPattern: /\.woff2$/,
             handler: 'CacheFirst',
             options: {
-              cacheName: 'cdn-cache',
+              cacheName: 'fonts-cache',
               expiration: {
-                maxEntries: 50,
+                maxEntries: 10,
                 maxAgeSeconds: 60 * 60 * 24 * 30
               },
               cacheableResponse: {

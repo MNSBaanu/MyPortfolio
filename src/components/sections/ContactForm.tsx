@@ -2,6 +2,7 @@ import { Send } from 'lucide-react'
 import { useState } from 'react'
 import toast from 'react-hot-toast'
 import emailjs from '@emailjs/browser'
+import { personalInfo } from '../../data/portfolio'
 
 export default function ContactForm() {
     const [formData, setFormData] = useState({
@@ -22,19 +23,6 @@ export default function ContactForm() {
     // Basic email validation regex
     const isValidEmail = (email: string) => {
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    };
-
-    const sanitizeHtml = (str: string) => {
-        return str.replace(/[&<>"']/g, (match) => {
-            const escape: Record<string, string> = {
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                '"': '&quot;',
-                "'": '&#39;'
-            };
-            return escape[match] || match;
-        });
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -62,7 +50,8 @@ export default function ContactForm() {
 
         // Basic client-side rate limiting to prevent spamming
         // Fixed rate limit bypass via malformed/tampered localStorage data
-        const lastSent = localStorage.getItem('lastEmailSent');
+        let lastSent: string | null = null
+        try { lastSent = localStorage.getItem('lastEmailSent') } catch {}
         const lastSentTime = parseInt(lastSent || '0', 10);
 
         if (lastSent && (!isNaN(lastSentTime) && Date.now() - lastSentTime < 60000)) {
@@ -91,20 +80,20 @@ export default function ContactForm() {
             }
 
             const templateParams = {
-                from_name: sanitizeHtml(formData.name.trim()),
-                from_email: sanitizeHtml(formData.email.trim()),
+                from_name: formData.name.trim(),
+                from_email: formData.email.trim(),
                 company: 'Not given',
                 role: 'Not given',
-                subject: sanitizeHtml(`Portfolio inquiry from ${formData.name.trim()}`),
-                message: sanitizeHtml(formData.message.trim()),
-                to_name: 'Sahla Baanu',
-                reply_to: sanitizeHtml(formData.email.trim()),
+                subject: `Portfolio inquiry from ${formData.name.trim()}`,
+                message: formData.message.trim(),
+                to_name: personalInfo.fullName,
+                reply_to: formData.email.trim(),
                 sent_at: new Date().toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Colombo' })
             }
 
             await emailjs.send(serviceId, templateId, templateParams, publicKey)
 
-            localStorage.setItem('lastEmailSent', Date.now().toString());
+            try { localStorage.setItem('lastEmailSent', Date.now().toString()) } catch {}
 
             toast.success('Message sent successfully! I\'ll get back to you soon.')
             setFormData({ name: '', email: '', message: '', botField: '' })
