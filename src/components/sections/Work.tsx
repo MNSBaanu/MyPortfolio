@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Github, Globe, Heart, Send, X } from 'lucide-react'
 import toast from 'react-hot-toast'
@@ -47,9 +47,10 @@ type ProjectPostProps = {
   project: CaseStudy
   liked: boolean
   onToggleLike: () => void
+  onExpandedChange: (expanded: boolean) => void
 }
 
-function ProjectPost({ project, liked, onToggleLike }: ProjectPostProps) {
+function ProjectPost({ project, liked, onToggleLike, onExpandedChange }: ProjectPostProps) {
   const [expanded, setExpanded] = useState(false)
   const [burst, setBurst] = useState(false)
   const hasLive = project.liveUrl !== '#'
@@ -176,7 +177,7 @@ function ProjectPost({ project, liked, onToggleLike }: ProjectPostProps) {
             </>
           )}
           {hasMore && (
-            <button type="button" onClick={() => setExpanded((value) => !value)} aria-expanded={expanded} className="mt-1 text-sm text-stone-500 hover:text-stone-900 dark:text-neutral-400 dark:hover:text-white">
+            <button type="button" onClick={() => { setExpanded(!expanded); onExpandedChange(!expanded) }} aria-expanded={expanded} className="mt-1 text-sm text-stone-500 hover:text-stone-900 dark:text-neutral-400 dark:hover:text-white">
               {expanded ? 'less' : 'more'}
             </button>
           )}
@@ -203,6 +204,50 @@ export default function Work({ techFilter, onClearFilter }: WorkProps) {
   const shown = techFilter ? getProjectsByTech(techFilter) : featured
   const [selected, setSelected] = useState<string | null>(null)
   const active = shown.find((project) => project.title === selected) ?? shown[0]
+  const index = active ? shown.indexOf(active) : 0
+  const hasActive = Boolean(active)
+  const [hovered, setHovered] = useState(false)
+  const [expanded, setExpanded] = useState(false)
+  const [inView, setInView] = useState(false)
+  const [reduceMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const autoPlay = !reduceMotion && shown.length > 1
+  const paused = hovered || expanded || !inView
+  const sectionRef = useRef<HTMLDivElement>(null)
+  const stripRef = useRef<HTMLUListElement>(null)
+  const touchStart = useRef<{ x: number; y: number } | null>(null)
+
+  const goTo = (target: number) => {
+    setSelected(shown[(target + shown.length) % shown.length].title)
+    setExpanded(false)
+  }
+
+  useEffect(() => {
+    const element = sectionRef.current
+    if (!element) return
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.4 })
+    observer.observe(element)
+    return () => observer.disconnect()
+  },[hasActive])
+
+  useEffect(() => {
+    const strip = stripRef.current
+    const item = strip?.children[index] as HTMLElement | undefined
+    if (!strip || !item) return
+    strip.scrollTo({ left: item.offsetLeft - strip.clientWidth / 2 + item.clientWidth / 2, behavior: 'smooth' })
+  }, [index])
+
+  const onTouchStart = (event: React.TouchEvent) => {
+    touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }
+  }
+
+  const onTouchEnd = (event: React.TouchEvent) => {
+    const start = touchStart.current
+    touchStart.current = null
+    if (!start) return
+    const dx = event.changedTouches[0].clientX - start.x
+    const dy = event.changedTouches[0].clientY - start.y
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) goTo(index + (dx < 0 ? 1 : -1))
+  }
   const [liked, setLiked] = useState<Set<string>>(() => new Set())
   const toggleLike = (title: string) =>
     setLiked((current) => {
@@ -226,14 +271,14 @@ export default function Work({ techFilter, onClearFilter }: WorkProps) {
         </div>
       )}
 
-      <ul aria-label="Projects" className="-mx-1 mb-6 flex gap-4 overflow-x-auto px-1 pb-2 pt-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {shown.map((project) => {
+      <ul ref={stripRef} aria-label="Projects" className="relative -mx-1 mb-6 flex gap-4 overflow-x-auto px-1 pb-2 pt-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {shown.map((project, i) => {
           const isActive = project.title === active?.title
           return (
             <li key={project.title} className="shrink-0">
               <button
                 type="button"
-                onClick={() => setSelected(project.title)}
+                onClick={() => goTo(i)}
                 aria-pressed={isActive}
                 className="flex w-[72px] flex-col items-center gap-1.5 focus-visible:outline-none"
               >
@@ -258,12 +303,33 @@ export default function Work({ techFilter, onClearFilter }: WorkProps) {
       </ul>
 
       {active && (
-        <ProjectPost
-          key={active.title}
-          project={active}
-          liked={liked.has(active.title)}
-          onToggleLike={() => toggleLike(active.title)}
-        />
+        <div
+          ref={sectionRef}
+          onPointerEnter={(event) => event.pointerType === 'mouse' && setHovered(true)}
+          onPointerLeave={() => setHovered(false)}
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
+        >
+          <div aria-hidden="true" className="mb-3 flex gap-1">
+            {shown.map((project, i) => (
+              <span key={project.title} className="h-[3px] flex-1 overflow-hidden rounded-full bg-stone-300/70 dark:bg-neutral-700">
+                <span
+                  key={`${project.title}-${i === index}`}
+                  onAnimationEnd={i === index ? () => goTo(index + 1) : undefined}
+                  style={i === index && autoPlay ? { animationPlayState: paused ? 'paused' : 'running' } : undefined}
+                  className={`block h-full origin-left rounded-full bg-stone-900 dark:bg-white ${i < index || (i === index && !autoPlay) ? 'scale-x-100' : i === index ? 'story-progress' : 'scale-x-0'}`}
+                />
+              </span>
+            ))}
+          </div>
+          <ProjectPost
+            key={active.title}
+            project={active}
+            liked={liked.has(active.title)}
+            onToggleLike={() => toggleLike(active.title)}
+            onExpandedChange={setExpanded}
+          />
+        </div>
       )}
 
       {!techFilter && (
