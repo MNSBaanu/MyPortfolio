@@ -1,8 +1,13 @@
-import { Send } from 'lucide-react'
-import { useState } from 'react'
+import { ChevronsRight, Loader2, Mail, MessageSquare, Send, User } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { animate, motion, useMotionValue, useTransform } from 'framer-motion'
 import toast from 'react-hot-toast'
 import emailjs from '@emailjs/browser'
 import { personalInfo } from '../../data/portfolio'
+
+const labelClass = 'mb-1.5 block text-xs font-medium text-stone-600 dark:text-neutral-400'
+const iconClass = 'pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400'
+const inputClass = 'w-full rounded-2xl border border-stone-200 bg-white py-3 pl-10 pr-4 text-base text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-stone-400 focus:ring-4 focus:ring-stone-400/20 sm:text-sm dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus:border-neutral-500 dark:focus:ring-neutral-500/20'
 
 export default function ContactForm() {
     const [formData, setFormData] = useState({
@@ -106,8 +111,28 @@ export default function ContactForm() {
         }
     }
 
+    const formRef = useRef<HTMLFormElement>(null)
+    const trackRef = useRef<HTMLDivElement>(null)
+    const handleRef = useRef<HTMLButtonElement>(null)
+    const dragX = useMotionValue(0)
+    const labelOpacity = useTransform(dragX, [0, 120], [1, 0])
+    const fillWidth = useTransform(dragX, (value) => value + 48)
+
+    const maxDrag = () => (trackRef.current?.clientWidth ?? 0) - (handleRef.current?.offsetWidth ?? 0) - 8
+
+    const onSlideEnd = () => {
+        const max = maxDrag()
+        if (max > 0 && dragX.get() >= max * 0.85) {
+            animate(dragX, max, { type: 'spring', stiffness: 400, damping: 35 })
+            formRef.current?.requestSubmit()
+            window.setTimeout(() => animate(dragX, 0, { type: 'spring', stiffness: 300, damping: 30 }), 600)
+        } else {
+            animate(dragX, 0, { type: 'spring', stiffness: 400, damping: 30 })
+        }
+    }
+
     return (
-        <form onSubmit={handleSubmit} className="space-y-3">
+        <form ref={formRef} onSubmit={handleSubmit} className="space-y-4 rounded-3xl border border-stone-200/80 bg-white/70 p-5 shadow-[0_8px_30px_-18px_rgba(16,40,29,0.25)] sm:p-6 dark:border-neutral-800 dark:bg-neutral-900/60">
             <div aria-hidden="true" style={{ display: 'none' }}>
                 <input
                     type="text"
@@ -118,28 +143,57 @@ export default function ContactForm() {
                     autoComplete="off"
                 />
             </div>
+            <div>
+                <h3 className="text-base font-semibold">Send a message</h3>
+                <p className="mt-0.5 text-xs text-stone-500 dark:text-neutral-400">Goes straight to my inbox.</p>
+            </div>
             <div className="grid gap-3">
                 <div>
-                    <label htmlFor="name" className="mb-1 block text-[10px] uppercase tracking-[0.15em] text-stone-500 dark:text-neutral-500">Name</label>
-                    <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} required maxLength={100} className="w-full rounded-lg border border-stone-200 bg-stone-50 px-3 py-2.5 text-base text-stone-900 outline-none transition-colors placeholder:text-stone-400 focus:border-stone-900 sm:text-sm dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus:border-neutral-300" placeholder="Your name" />
+                    <label htmlFor="name" className={labelClass}>Name</label>
+                    <div className="relative">
+                        <User aria-hidden="true" className={iconClass} />
+                        <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} required maxLength={100} autoComplete="name" className={inputClass} placeholder="Your name" />
+                    </div>
                 </div>
                 <div>
-                    <label htmlFor="email" className="mb-1 block text-[10px] uppercase tracking-[0.15em] text-stone-500 dark:text-neutral-500">Email</label>
-                    <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} required maxLength={100} className="w-full rounded-lg border border-stone-200 bg-stone-50 px-3 py-2.5 text-base text-stone-900 outline-none transition-colors placeholder:text-stone-400 focus:border-stone-900 sm:text-sm dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus:border-neutral-300" placeholder="you@company.com" />
+                    <label htmlFor="email" className={labelClass}>Email</label>
+                    <div className="relative">
+                        <Mail aria-hidden="true" className={iconClass} />
+                        <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} required maxLength={100} autoComplete="email" className={inputClass} placeholder="you@company.com" />
+                    </div>
                 </div>
             </div>
             <div>
-                <label htmlFor="message" className="mb-1 block text-[10px] uppercase tracking-[0.15em] text-stone-500 dark:text-neutral-500">Message</label>
-                <textarea id="message" name="message" value={formData.message} onChange={handleChange} required maxLength={2000} rows={4} className="w-full rounded-lg border border-stone-200 bg-stone-50 px-3 py-2.5 text-base text-stone-900 outline-none transition-colors placeholder:text-stone-400 focus:border-stone-900 sm:text-sm dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus:border-neutral-300 resize-none" placeholder="Tell me about the role or project, your goals, and timing." />
+                <label htmlFor="message" className={labelClass}>Message</label>
+                <div className="relative">
+                    <MessageSquare aria-hidden="true" className={`${iconClass} top-3.5 translate-y-0`} />
+                    <textarea id="message" name="message" value={formData.message} onChange={handleChange} required maxLength={2000} rows={4} className={`${inputClass} resize-none`} placeholder="Tell me about the role or project, your goals, and timing." />
+                </div>
+                <p className="mt-1 text-right text-[11px] text-stone-400 dark:text-neutral-500">{formData.message.length}/2000</p>
             </div>
-            <button
-                type="submit"
-                disabled={isSubmitting}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-stone-900 px-4 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-85 disabled:opacity-50 dark:bg-white dark:text-black"
-            >
-                <Send className="h-4 w-4" />
-                {isSubmitting ? 'Sending...' : 'Send message'}
-            </button>
+            <div ref={trackRef} className="relative h-14 select-none overflow-hidden rounded-full border border-stone-200/80 bg-stone-200/70 p-1 dark:border-neutral-700 dark:bg-neutral-800">
+                <motion.div aria-hidden="true" style={{ width: fillWidth }} className="absolute inset-y-1 left-1 rounded-full bg-stone-300/80 dark:bg-neutral-700" />
+                <motion.span aria-hidden="true" style={{ opacity: labelOpacity }} className="slide-shimmer pointer-events-none absolute inset-0 flex items-center justify-center gap-1 pl-10 text-sm font-semibold">
+                    {isSubmitting ? 'Sending...' : 'Slide to send'}
+                    <ChevronsRight className="h-4 w-4 text-stone-500 dark:text-neutral-400" />
+                </motion.span>
+                <motion.button
+                    ref={handleRef}
+                    type="submit"
+                    disabled={isSubmitting}
+                    aria-label="Send message (slide right, or press Enter)"
+                    drag={isSubmitting ? false : 'x'}
+                    dragConstraints={trackRef}
+                    dragElastic={0}
+                    dragMomentum={false}
+                    style={{ x: dragX }}
+                    onDragEnd={onSlideEnd}
+                    onClick={(event) => { if (event.detail !== 0) event.preventDefault() }}
+                    className="no-press relative z-10 flex h-12 w-12 cursor-grab touch-none items-center justify-center rounded-full bg-white text-stone-800 shadow-md dark:bg-neutral-200 dark:text-neutral-900 active:cursor-grabbing"
+                >
+                    {isSubmitting ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
+                </motion.button>
+            </div>
         </form>
     )
 }

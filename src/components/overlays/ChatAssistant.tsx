@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Bot, FileSearch, RotateCcw, Send, Sparkles, User, X } from 'lucide-react'
 import { track } from '@vercel/analytics'
@@ -39,11 +40,7 @@ const ChatAssistant = ({ open, onClose }: ChatAssistantProps) => {
   const listRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const dialogRef = useRef<HTMLElement>(null)
-  useDialog(dialogRef, onClose, open, false)
-
-  useEffect(() => {
-    if (open) dialogRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }, [open])
+  useDialog(dialogRef, onClose, open)
 
   useEffect(() => {
     const list = listRef.current
@@ -107,19 +104,31 @@ const ChatAssistant = ({ open, onClose }: ChatAssistantProps) => {
     inputRef.current?.focus()
   }
 
-  return (
+  return createPortal(
     <AnimatePresence initial={false}>
       {open && (
+        <motion.div
+          key="assistant-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={onClose}
+          className="fixed inset-0 z-[150] flex items-end justify-center bg-black/40 backdrop-blur-sm sm:items-center sm:p-4"
+        >
         <motion.section
           ref={dialogRef}
           id="assistant"
+          role="dialog"
+          aria-modal="true"
           aria-label="AI assistant"
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.2 }}
-          className="scroll-mt-6 overflow-hidden rounded-2xl border border-emerald-500/40 bg-white dark:border-emerald-500/30 dark:bg-neutral-900"
+          initial={{ y: '100%' }}
+          animate={{ y: 0 }}
+          exit={{ y: '100%' }}
+          transition={{ type: 'spring', stiffness: 320, damping: 34 }}
+          onClick={(event) => event.stopPropagation()}
+          className="relative w-full max-w-2xl overflow-hidden rounded-t-[28px] border border-emerald-500/40 bg-white sm:rounded-[28px] dark:border-emerald-500/30 dark:bg-neutral-900"
         >
+          <span aria-hidden="true" className="absolute left-1/2 top-2 z-10 h-1.5 w-10 -translate-x-1/2 rounded-full bg-stone-300 dark:bg-neutral-600" />
           <div className="flex items-center justify-between border-b border-stone-200 bg-stone-50 px-5 py-4 sm:px-6 dark:border-neutral-800 dark:bg-neutral-900">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white">
@@ -218,8 +227,10 @@ const ChatAssistant = ({ open, onClose }: ChatAssistantProps) => {
             </form>
           )}
         </motion.section>
+        </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   )
 }
 

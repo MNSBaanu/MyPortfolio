@@ -41,22 +41,24 @@ export default function CVViewer({ isOpen, onClose }: CVViewerProps) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="cv-overlay fixed inset-0 bg-black/80 backdrop-blur-sm z-[200] flex items-center justify-center p-4"
+      className="cv-overlay fixed inset-0 bg-black/60 backdrop-blur-sm z-[200] flex items-end justify-center sm:items-center sm:p-4"
       onClick={onClose}
     >
       <motion.div
-        initial={{ scale: 0.9, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 0.9, opacity: 0 }}
+        initial={{ y: '100%' }}
+        animate={{ y: 0 }}
+        exit={{ y: '100%' }}
+        transition={{ type: 'spring', stiffness: 320, damping: 34 }}
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="cv-title"
         onClick={(e) => e.stopPropagation()}
-        className="cv-dialog bg-white rounded-lg shadow-2xl max-h-[90vh] overflow-y-auto relative w-full max-w-[95vw] sm:max-w-[90vw] md:max-w-[210mm]"
+        className="cv-dialog bg-white rounded-t-[28px] sm:rounded-[28px] shadow-2xl max-h-[92vh] overflow-y-auto relative w-full sm:max-w-[90vw] md:max-w-[210mm]"
       >
         {/* Header Controls */}
-        <div className="cv-controls sticky top-0 bg-white border-b border-gray-200 p-2 sm:p-3 md:p-4 flex justify-between items-center z-10">
+        <div className="cv-controls sticky top-0 bg-white border-b border-gray-200 p-2 pt-5 sm:p-3 sm:pt-5 md:p-4 md:pt-6 flex justify-between items-center z-10">
+          <span aria-hidden="true" className="absolute left-1/2 top-2 h-1.5 w-10 -translate-x-1/2 rounded-full bg-gray-300" />
           <h2 id="cv-title" className="text-sm sm:text-base md:text-xl font-bold text-gray-800">Resume Preview</h2>
           <div className="flex gap-1 sm:gap-2">
             <a

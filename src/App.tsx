@@ -9,6 +9,7 @@ import { personalInfo } from './data/portfolio'
 import SEO from './components/layout/SEO'
 import IdentityPanel from './components/layout/IdentityPanel'
 import BackgroundOrbs from './components/layout/BackgroundOrbs'
+import ErrorBoundary from './components/layout/ErrorBoundary'
 import Summary from './components/sections/Summary'
 
 
@@ -78,17 +79,21 @@ function App() {
             <div className="mx-auto max-w-6xl px-4 py-4 pb-24 sm:px-6 sm:py-8 sm:pb-24 lg:grid lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-8 lg:px-8 lg:py-10">
               {memoizedIdentityPanel}
               <main className="mt-4 space-y-4 lg:mt-0">
-                <Suspense fallback={null}>
-                  {memoizedChatAssistant}
-                </Suspense>
+                <ErrorBoundary>
+                  <Suspense fallback={null}>
+                    {memoizedChatAssistant}
+                  </Suspense>
+                </ErrorBoundary>
                 {memoizedSummary}
-                <Suspense fallback={<div className="h-32" />}>
-                  {memoizedExperience}
-                  {memoizedWork}
-                  {memoizedStack}
-                  {memoizedEducation}
-                  {memoizedContact}
-                </Suspense>
+                <ErrorBoundary>
+                  <Suspense fallback={<div className="h-32" />}>
+                    {memoizedExperience}
+                    {memoizedWork}
+                    {memoizedStack}
+                    {memoizedEducation}
+                    {memoizedContact}
+                  </Suspense>
+                </ErrorBoundary>
                 <p className="py-4 text-center text-xs text-stone-500 dark:text-neutral-500">
                   © {new Date().getFullYear()} {personalInfo.name}
                 </p>

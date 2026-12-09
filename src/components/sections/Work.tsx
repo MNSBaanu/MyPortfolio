@@ -20,11 +20,15 @@ const toCaseStudy = (project: (typeof projects)[number]) => {
   return { ...project, hook, highlights: rest.slice(0, 3).map((point) => point.replace(/\.$/, '')), context, projectType }
 }
 
-// The editorial summaries define a consistent selection and display order.
-const featured = brief.projectSummaries.flatMap((summary) => {
-  const project = projects.find((item) => item.title === summary.title)
-  return project ? [toCaseStudy(project)] : []
-})
+// Editorially summarized projects lead, followed by the rest in data order.
+const featuredTitles = new Set(brief.projectSummaries.map((summary) => summary.title))
+const allProjects = [
+  ...brief.projectSummaries.flatMap((summary) => {
+    const project = projects.find((item) => item.title === summary.title)
+    return project ? [toCaseStudy(project)] : []
+  }),
+  ...projects.filter((project) => !featuredTitles.has(project.title)).map(toCaseStudy),
+]
 
 // ⚡ Bolt: Cache derived project computations at the module level.
 // This prevents expensive O(N) filtering and object allocations on every render
@@ -201,7 +205,7 @@ type WorkProps = {
 }
 
 export default function Work({ techFilter, onClearFilter }: WorkProps) {
-  const shown = techFilter ? getProjectsByTech(techFilter) : featured
+  const shown = techFilter ? getProjectsByTech(techFilter) : allProjects
   const [selected, setSelected] = useState<string | null>(null)
   const active = shown.find((project) => project.title === selected) ?? shown[0]
   const index = active ? shown.indexOf(active) : 0
@@ -339,7 +343,7 @@ export default function Work({ techFilter, onClearFilter }: WorkProps) {
           rel="noopener noreferrer"
           className="mt-8 flex items-center justify-between rounded-xl border border-stone-200 px-4 py-3 text-sm font-medium transition-colors hover:border-stone-900 dark:border-neutral-800 dark:hover:border-neutral-300"
         >
-          +{projects.length - shown.length} more projects on GitHub
+          See all code on GitHub
           <ArrowUpRight size={16} />
         </a>
       )}

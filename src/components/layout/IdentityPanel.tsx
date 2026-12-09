@@ -61,11 +61,20 @@ export default function IdentityPanel({ chatOpen, onToggleChat }: IdentityPanelP
             <p className="mt-0.5 text-[10px] tracking-[0.15em] text-stone-400 dark:text-neutral-500">Updated {updated}</p>
           </div>
           <button
+            type="button"
+            role="switch"
+            aria-checked={theme === 'dark'}
             onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="rounded-full p-2 text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white"
+            aria-label="Dark mode"
+            className="no-press relative flex h-8 w-14 shrink-0 items-center rounded-full bg-stone-200 p-1 shadow-[inset_0_1px_3px_rgba(0,0,0,0.12)] transition-colors duration-300 dark:bg-neutral-700"
           >
-            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+            <Moon size={12} aria-hidden="true" className="absolute right-2 text-stone-400 dark:hidden" />
+            <Sun size={12} aria-hidden="true" className="absolute left-2 hidden text-neutral-400 dark:block" />
+            <span className={`relative z-10 flex h-6 w-6 items-center justify-center rounded-full bg-white shadow-[0_2px_6px_rgba(0,0,0,0.25)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${theme === 'dark' ? 'translate-x-6' : 'translate-x-0'}`}>
+              {theme === 'dark'
+                ? <Moon size={13} aria-hidden="true" className="fill-indigo-400 text-indigo-500" />
+                : <Sun size={13} aria-hidden="true" className="fill-amber-300 text-amber-500" />}
+            </span>
           </button>
         </div>
 
