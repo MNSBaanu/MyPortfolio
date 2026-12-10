@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Pause, Play, X } from 'lucide-react'
+import { Github, Pause, Play, X } from 'lucide-react'
 import { brief, personalInfo, projectContext, projects } from '../../data/portfolio'
 import { usesTech } from '../../lib/tech'
 import BriefSection from '../layout/BriefSection'
@@ -16,15 +16,12 @@ const toCaseStudy = (project: (typeof projects)[number]) => {
   return { ...project, hook, highlights: rest.slice(0, 3).map((point) => point.replace(/\.$/, '')), context, projectType }
 }
 
-// Editorially summarized projects lead, followed by the rest in data order.
-const featuredTitles = new Set(brief.projectSummaries.map((summary) => summary.title))
-const allProjects = [
-  ...brief.projectSummaries.flatMap((summary) => {
-    const project = projects.find((item) => item.title === summary.title)
-    return project ? [toCaseStudy(project)] : []
-  }),
-  ...projects.filter((project) => !featuredTitles.has(project.title)).map(toCaseStudy),
-]
+// Editorially summarized projects lead, followed by the other best builds.
+const bestTitles = ['OpenPlan', 'HealthTrack', 'Inside', 'API Playground']
+const allProjects = [...brief.projectSummaries.map((summary) => summary.title), ...bestTitles].flatMap((title) => {
+  const project = projects.find((item) => item.title === title)
+  return project ? [toCaseStudy(project)] : []
+})
 
 const projectsByTechCache = new Map<string, ReturnType<typeof toCaseStudy>[]>()
 
@@ -105,7 +102,23 @@ export default function Work({ techFilter, onClearFilter }: WorkProps) {
     })
 
   return (
-    <BriefSection id="work" title="Selected work" heading="Recent builds">
+    <BriefSection
+      id="work"
+      title="Selected work"
+      heading="Recent builds"
+      action={
+        <a
+          href={personalInfo.social.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Explore all code on GitHub"
+          className="inline-flex items-center gap-2 rounded-full border border-stone-200 px-4 py-2 text-sm font-medium transition-colors hover:border-stone-900 dark:border-neutral-800 dark:hover:border-neutral-300"
+        >
+          <Github size={16} />
+          Explore
+        </a>
+      }
+    >
       {techFilter && (
         <div className="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-emerald-50 px-4 py-3 text-sm dark:bg-emerald-500/10">
           <span className="text-emerald-800 dark:text-emerald-300">
@@ -192,18 +205,6 @@ export default function Work({ techFilter, onClearFilter }: WorkProps) {
             onExpandedChange={setExpanded}
           />
         </div>
-      )}
-
-      {!techFilter && (
-        <a
-          href={personalInfo.social.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-8 flex items-center justify-between rounded-xl border border-stone-200 px-4 py-3 text-sm font-medium transition-colors hover:border-stone-900 dark:border-neutral-800 dark:hover:border-neutral-300"
-        >
-          See all code on GitHub
-          <ArrowUpRight size={16} />
-        </a>
       )}
     </BriefSection>
   )
