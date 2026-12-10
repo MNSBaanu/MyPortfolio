@@ -119,6 +119,9 @@ export default function ProjectPost({ project, liked, onToggleLike, onExpandedCh
           <button type="button" onClick={share} aria-label={`Share ${project.title}`} className={iconButton}>
             <Send size={22} />
           </button>
+          {hasLive && project.context?.liveNote && (
+            <span className="ml-auto text-[11px] text-stone-500 dark:text-neutral-400">{project.context.liveNote}</span>
+          )}
         </div>
 
         <div className="mt-2 text-sm leading-relaxed">

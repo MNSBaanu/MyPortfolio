@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Github, Pause, Play } from 'lucide-react'
-import { brief, personalInfo, projectContext, projects } from '../../data/portfolio'
+import { brief, featuredProjectTitles, personalInfo, projectContext, projects } from '../../data/portfolio'
 import BriefSection from '../layout/BriefSection'
 import ProjectPost from './ProjectPost'
 
@@ -16,8 +16,7 @@ const toCaseStudy = (project: (typeof projects)[number]) => {
   return { ...project, hook, highlights: rest.slice(0, 3).map((point) => point.replace(/\.$/, '')), context, projectType }
 }
 
-const bestTitles = ['SmartBee', 'OpenPlan', 'HealthTrack', 'Inside', 'API Playground', 'TransitLK', 'GadgetHub', 'FitZone Fitness Center']
-const allProjects = bestTitles.flatMap((title) => {
+const allProjects = featuredProjectTitles.flatMap((title) => {
   const project = projects.find((item) => item.title === title)
   return project ? [toCaseStudy(project)] : []
 })

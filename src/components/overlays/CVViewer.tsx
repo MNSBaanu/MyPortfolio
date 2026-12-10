@@ -1,10 +1,12 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { X, Download } from 'lucide-react'
-import { personalInfo, skills, projects, experience, education, certifications } from '../../data/portfolio'
+import { personalInfo, skills, projects, experience, education, certifications, featuredProjectTitles } from '../../data/portfolio'
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { track } from '@vercel/analytics'
 import { useDialog } from '../../hooks/useDialog'
+
+const cvProjects = featuredProjectTitles.flatMap((title) => projects.filter((project) => project.title === title))
 
 interface CVViewerProps {
   isOpen: boolean
@@ -134,7 +136,7 @@ export default function CVViewer({ isOpen, onClose }: CVViewerProps) {
           <div className="mb-3 sm:mb-4">
             <h2 className="text-sm sm:text-base font-bold text-black mb-1 sm:mb-2 uppercase tracking-wide border-b-2 border-black pb-1">Projects</h2>
             <div className="space-y-2 sm:space-y-3">
-              {projects.map((project) => (
+              {cvProjects.map((project) => (
                 <div key={project.title} style={{ pageBreakInside: 'avoid' }}>
                   <h3 className="font-bold text-gray-900 text-xs sm:text-sm">{project.title} ({project.tech.join(', ')})</h3>
                   <ul className="ml-4 sm:ml-5 mt-1">

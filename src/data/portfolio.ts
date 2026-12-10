@@ -42,14 +42,6 @@ export const brief = {
   ],
   projectSummaries: [
     {
-      title: 'AromaCafe POS',
-      hook: 'A desktop POS that keeps café checkout and stock management running without a server.',
-      highlights: [
-        'Local SQLite storage supports fully offline sales and inventory',
-        'Stock-aware checkout, automatic change calculation and itemized receipts in a standalone Electron build',
-      ],
-    },
-    {
       title: 'SmartBee',
       hook: 'A shared workspace for student modules, attendance and daily planning on web and mobile.',
       highlights: [
@@ -58,23 +50,33 @@ export const brief = {
       ],
     },
     {
-      title: 'ShareLanka',
-      hook: 'A team-built donation platform connecting people who give and request items across Sri Lanka.',
+      title: 'OpenPlan',
+      hook: 'A free, in-browser project planner that turns a task list into a full plan with no account or install.',
       highlights: [
-        'Socket.io chat lets users coordinate donations; Firebase handles sign-in and Cloudinary stores media',
-        'Reporting, moderation and appeals support community management in this HD final group project',
+        'Draggable Gantt chart with dependencies, critical path, resources, baselines, earned value and 11 built-in reports',
+        'Works offline, imports and exports Excel, CSV and Microsoft Project XML, with optional end-to-end encrypted live editing',
       ],
     },
     {
-      title: 'Kapruka ASA',
-      hook: 'A conversational shopping agent that takes customers from product discovery to guest checkout.',
+      title: 'HealthTrack',
+      hook: 'A health and fitness journal with separate views for clients, trainers and admins.',
       highlights: [
-        'Uses the public Kapruka MCP for live product search, delivery quotes and guest checkout',
-        'Built for the Kapruka Agent Challenge 2026 to connect conversation with shopping actions',
+        'Clients log workouts, meals and weight and follow plans; trainers build plans and manage appointments',
+        'ASP.NET Core 8 MVC and PostgreSQL with Identity two-factor sign-in, PDF and CSV export, running in Docker',
+      ],
+    },
+    {
+      title: 'Inside',
+      hook: 'An interior design marketplace that takes clients and designers from moodboard to finished project.',
+      highlights: [
+        'Moodboards become editable briefs; hiring runs through requests, invites and proposals',
+        'Staged project workspaces with files, tasks, live chat, reviews and Stripe milestone payments, on web and mobile',
       ],
     },
   ],
 }
+
+export const featuredProjectTitles = ['SmartBee', 'OpenPlan', 'HealthTrack', 'Inside', 'API Playground', 'TransitLK', 'GadgetHub', 'FitZone Fitness Center']
 
 export const skillCategories = [
   {
@@ -296,6 +298,7 @@ type ProjectContext = {
   status?: 'In development' | 'Completed' | 'Live'
   collaboration?: 'Solo project' | 'Team project' | 'Collaborative project'
   contribution?: string
+  liveNote?: string
 }
 
 // Only record confirmed context; dates and demo URLs do not imply completion.
@@ -310,6 +313,7 @@ export const projectContext: Record<string, ProjectContext> = {
     contribution: 'Contributed across frontend and backend development.',
   },
   HushLines: { collaboration: 'Collaborative project' },
+  HealthTrack: { liveNote: 'Demo may take a minute to wake up' },
 }
 
 export const projects = [
@@ -554,7 +558,7 @@ export const projects = [
     images: [
       '/assets/projects/echo-sphere.webp',
     ],
-    liveUrl: 'https://mnsbaanu.github.io/EchoSphere/',
+    liveUrl: '#',
     githubUrl: 'https://github.com/MNSBaanu/EchoSphere',
   },
   {
