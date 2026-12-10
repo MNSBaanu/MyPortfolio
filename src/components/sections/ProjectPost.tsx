@@ -140,7 +140,7 @@ export default function ProjectPost({ project, liked, onToggleLike, onExpandedCh
             </>
           )}
           {hasMore && (
-            <button type="button" onClick={() => { setExpanded(!expanded); onExpandedChange(!expanded) }} aria-expanded={expanded} className="mt-1 text-sm text-stone-500 hover:text-stone-900 dark:text-neutral-400 dark:hover:text-white">
+            <button type="button" onClick={() => { setExpanded(!expanded); onExpandedChange(!expanded) }} aria-expanded={expanded} className="-mb-3 -ml-2 mt-[-8px] px-2 py-3 text-sm text-stone-500 hover:text-stone-900 dark:text-neutral-400 dark:hover:text-white">
               {expanded ? 'less' : 'more'}
             </button>
           )}

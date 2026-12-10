@@ -166,7 +166,7 @@ export default function Work({ techFilter, onClearFilter }: WorkProps) {
               onClick={() => setUserPaused(!userPaused)}
               aria-label={userPaused ? 'Play project slideshow' : 'Pause project slideshow'}
               aria-pressed={userPaused}
-              className="shrink-0 rounded-full p-1 text-stone-500 hover:text-stone-900 dark:text-neutral-400 dark:hover:text-white"
+              className="-my-3 -ml-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-stone-500 hover:text-stone-900 dark:text-neutral-400 dark:hover:text-white"
             >
               {userPaused ? <Play size={14} /> : <Pause size={14} />}
             </button>
