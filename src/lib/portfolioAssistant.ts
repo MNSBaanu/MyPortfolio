@@ -1,4 +1,5 @@
 import { brief, certifications, education, experience, personalInfo, projectContext, projects, skillCategories } from '../data/portfolio'
+import { usesTech } from './tech'
 
 const intro = `${personalInfo.name} is a ${experience[0].title} at ${experience[0].company.split(' - ')[0]}, working across ${experience[0].tech?.join(', ')}. ${brief.promotion}`
 
@@ -35,8 +36,6 @@ function describeProject(project: (typeof projects)[number]) {
   const details = [context?.collaboration, `Status: ${context?.status ?? 'not specified in the portfolio'}`, context?.contribution && `Contribution: ${context.contribution}`].filter(Boolean).join(' · ')
   return `${project.title} (${project.period})\n${details}\n${summary ? `${summary.hook}\n${list(summary.highlights)}` : project.description}\nTech: ${project.tech.join(', ')}\n${links}`
 }
-
-const usesTech = (tech: string[], term: string) => tech.some((item) => item === term || (term === '.NET' && item.includes('.NET')))
 
 function describeTech(term: string) {
   const inProjects = projects.filter((project) => usesTech(project.tech, term)).map((project) => project.title)

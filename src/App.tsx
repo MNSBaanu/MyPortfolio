@@ -13,7 +13,6 @@ import ErrorBoundary from './components/layout/ErrorBoundary'
 import Summary from './components/sections/Summary'
 
 
-// ⚡ Bolt: Lazy load below-the-fold sections and heavy overlays to reduce initial bundle size and improve TTI
 const ChatAssistant = lazy(() => import('./components/overlays/ChatAssistant'))
 const Experience = lazy(() => import('./components/sections/Experience'))
 const Work = lazy(() => import('./components/sections/Work'))
@@ -25,7 +24,6 @@ function App() {
   const [chatOpen, setChatOpen] = useState(false)
   const [techFilter, setTechFilter] = useState<string | null>(null)
 
-  // ⚡ Bolt: Memoize callbacks to prevent breaking child memoization
   const toggleChat = useCallback(() => {
     setChatOpen((prev) => {
       if (!prev) track('Chat Opened')
@@ -43,8 +41,6 @@ function App() {
 
   const clearFilter = useCallback(() => setTechFilter(null), [])
 
-  // ⚡ Bolt: Memoize heavy child components to prevent global re-renders
-  // when unrelated top-level state changes (e.g. toggling chat shouldn't re-render work/stack sections)
   const memoizedIdentityPanel = useMemo(() => (
     <IdentityPanel chatOpen={chatOpen} onToggleChat={toggleChat} />
   ), [chatOpen, toggleChat])

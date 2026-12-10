@@ -19,7 +19,7 @@ A modern, responsive personal portfolio website showcasing my skills, projects, 
 * Contact form with EmailJS integration
 * CV viewer with PDF download
 * AI chat assistant (Gemini) that answers questions about the portfolio
-* Project showcase with image carousels
+* Story-style project showcase with auto-advance, swipe and technology filters
 * Modern and interactive UI
 
 ## Tech Stack
@@ -47,19 +47,26 @@ Fill in `.env` with your EmailJS keys. `GEMINI_API_KEY` is only read by the `api
 
 The assistant uses confirmed project status and contribution details from `projectContext` in `src/data/portfolio.ts`. Its local fallback supports project follow-ups, technology queries and job-description skill matching. Answers include clickable URLs, and the reset button starts a fresh conversation. Unlisted project statuses remain unspecified.
 
-Other scripts: `npm run build`, `npm run preview`, `npm run typecheck`, `npm run test:assistant` (local answer checks and a stubbed API request), `npm run audit`. `src/registerSW.ts` registers the service worker for offline caching. CI (`.github/workflows/ci.yml`) runs typecheck and build on every push and PR.
+Other scripts: `npm run build`, `npm run preview`, `npm run lint`, `npm run typecheck`, `npm run test:assistant` (local answer checks and a stubbed API request), `npm run audit`. `src/registerSW.ts` registers the service worker for offline caching. CI (`.github/workflows/ci.yml`) runs lint, typecheck, the assistant checks and the build on every push and PR.
 
 After changing CV content in `src/data/portfolio.ts`, run `npm run cv` to regenerate `public/assets/cv/MNSBaanu_CV.pdf` (needs Chrome or Edge installed), then commit the PDF.
 
 ## Project Structure
 
 ```
-api/chat.ts                 Vercel function for the chat assistant
+api/chat.ts                 Vercel function for the chat assistant (Gemini)
+emailjs/contact-template.html  EmailJS email template (paste into the EmailJS dashboard)
 public/assets/brand/        Logo, favicon, icons, profile and OG image
-public/assets/projects/     Project screenshots (WebP)
-src/components/layout/      Identity panel, section wrapper, SEO
-src/components/sections/    Brief sections (Summary, Experience, Work, Stack, ...)
+public/assets/projects/     Project cover images (WebP)
+public/assets/stack/        Technology logos for the Stack section (SVG)
+public/assets/cv/           Generated CV PDF
+scripts/                    CV PDF generator and assistant checks
+src/components/layout/      Identity panel, section wrapper, background, error boundary, SEO
+src/components/sections/    Page sections (Summary, Experience, Work, ProjectPost, Stack, Education, Contact)
 src/components/overlays/    CV viewer and chat assistant
+src/context/                Light and dark theme
+src/hooks/                  Dialog focus and Escape handling
+src/lib/                    Offline assistant answers and shared helpers
 src/data/portfolio.ts       All portfolio content
 ```
 
@@ -74,7 +81,7 @@ You can update:
 * Personal information
 * Skills and technologies
 * Education and experience
-* Projects (`brief.projectSummaries` defines the featured selection, display order and concise case-study text; technology filters search all projects)
+* Projects (all projects are shown; those in `brief.projectSummaries` come first, in that order, with their concise case-study text; technology filters search all projects)
 * Certifications
 * Social links
 

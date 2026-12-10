@@ -87,8 +87,6 @@ export default function ContactForm() {
             const templateParams = {
                 from_name: formData.name.trim(),
                 from_email: formData.email.trim(),
-                company: 'Not given',
-                role: 'Not given',
                 subject: `Portfolio inquiry from ${formData.name.trim()}`,
                 message: formData.message.trim(),
                 to_name: personalInfo.fullName,

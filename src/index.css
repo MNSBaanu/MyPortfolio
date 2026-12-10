@@ -17,7 +17,6 @@
   }
 
   body {
-    font-family: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
     line-height: 1.6;
     font-weight: 400;
     letter-spacing: -0.011em;
@@ -75,29 +74,15 @@
   background: #484848;
 }
 
-/* All elements use Inter */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  font-family: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;
-}
-
-/* Body text uses Inter */
-p,
-span,
-div,
-li,
-a,
-button,
-input,
-textarea {
-  font-family: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
 }
 
 /* Selection style with teal blue */
@@ -110,14 +95,12 @@ textarea {
 .portfolio-shell {
   --portfolio-accent: #047857;
   --portfolio-line: #e3e7e3;
-  --portfolio-surface: #ffffff;
   background: radial-gradient(ellipse at 10% 0%, #e6eee8 0, transparent 38rem), #f4f5f2;
 }
 
 .dark .portfolio-shell {
   --portfolio-accent: #6ee7b7;
   --portfolio-line: #2a332e;
-  --portfolio-surface: #141917;
   background: radial-gradient(ellipse at 10% 0%, #14261e 0, transparent 38rem), #0b0f0d;
 }
 
@@ -148,9 +131,6 @@ textarea {
   box-shadow: 0 4px 12px #10251a12;
 }
 
-.portfolio-shell #summary > p:nth-of-type(2) { line-height: 1.85; }
-.portfolio-shell #summary dl { border-color: var(--portfolio-line); background: var(--portfolio-line); }
-.portfolio-shell #summary dd { letter-spacing: -.02em; }
 .portfolio-shell .identity-card nav { border-top-style: solid; border-color: var(--portfolio-line); }
 .portfolio-shell .identity-card nav a { padding-top: 6px; padding-bottom: 6px; }
 .portfolio-shell .identity-card nav a:hover { color: var(--portfolio-accent); }
