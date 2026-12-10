@@ -3,18 +3,8 @@ import { brief, projects } from '../../data/portfolio'
 import BriefSection from '../layout/BriefSection'
 import { usesTech } from '../../lib/tech'
 
-// Pre-calculate project counts for each tech to avoid O(N * M) filtering on every render
-// This is a static lookup table since `projects` and `brief.stack` do not change at runtime.
-const techCounts = new Map<string, number>()
-brief.stack.forEach(group => {
-  group.items.forEach(item => {
-    if (!techCounts.has(item)) {
-      techCounts.set(item, projects.filter(project => usesTech(project.tech, item)).length)
-    }
-  })
-})
-
 const allTech = [...new Set(brief.stack.flatMap((group) => group.items))]
+const projectsByTech = new Map(allTech.map((item) => [item, projects.filter((project) => usesTech(project.tech, item)).map((project) => project.title)]))
 type AppIcon = { bg: string; icon?: string; invert?: boolean }
 
 const appIcons: Record<string, AppIcon> = {
@@ -44,39 +34,32 @@ function TechLogo({ name }: { name: string }) {
   return <Cloud size={34} aria-hidden="true" className="shrink-0" style={{ color: '#FF9900' }} />
 }
 
-type StackProps = {
-  activeTech: string | null
-  onSelectTech: (tech: string) => void
-}
-
-export default function Stack({ activeTech, onSelectTech }: StackProps) {
+export default function Stack() {
   return (
     <BriefSection id="stack" title="Stack" heading="What I use">
       <ul aria-label="Technologies" className="mx-auto flex max-w-[520px] flex-wrap justify-center gap-x-3 gap-y-5">
         {allTech.map((item) => {
-          const count = techCounts.get(item) || 0
-          const active = activeTech === item
-          const tile = (
-            <>
-              <span style={{ backgroundColor: appIcons[item]?.bg ?? '#57534e' }} className={`relative flex h-16 w-16 items-center justify-center rounded-[22%] transition duration-200 ${active ? 'scale-105 outline outline-2 outline-offset-2 outline-stone-900 dark:outline-white' : 'group-hover:-translate-y-1'}`}>
+          const related = projectsByTech.get(item) ?? []
+          return (
+            <li
+              key={item}
+              tabIndex={related.length ? 0 : undefined}
+              aria-label={related.length ? `${item}: ${related.join(', ')}` : undefined}
+              className="group relative flex w-[76px] flex-col items-center gap-1.5 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-stone-900 dark:focus-visible:ring-white"
+            >
+              <span style={{ backgroundColor: appIcons[item]?.bg ?? '#57534e' }} className={`relative flex h-16 w-16 items-center justify-center rounded-[22%] transition duration-200 ${related.length ? 'group-hover:-translate-y-1 group-focus:-translate-y-1' : ''}`}>
                 <TechLogo name={item} />
               </span>
-              <span className={`w-full truncate text-center text-[11px] ${active ? 'font-semibold text-stone-900 dark:text-white' : 'text-stone-600 dark:text-neutral-400'}`}>{item}</span>
-            </>
-          )
-          return (
-            <li key={item} className="w-[76px]">
-              {count ? (
-                <button
-                  onClick={() => onSelectTech(item)}
-                  aria-pressed={active}
-                  title={`Show ${count} project${count === 1 ? '' : 's'} using ${item}`}
-                  className="group flex w-full flex-col items-center gap-1.5"
-                >
-                  {tile}
-                </button>
-              ) : (
-                <div title={`${item} is not used in the listed projects`} className="flex flex-col items-center gap-1.5">{tile}</div>
+              <span className="w-full truncate text-center text-[11px] text-stone-600 dark:text-neutral-400">{item}</span>
+              {related.length > 0 && (
+                <div aria-hidden="true" className="pointer-events-none invisible absolute bottom-full left-1/2 z-20 mb-2 w-52 -translate-x-1/2 translate-y-1 rounded-xl border border-stone-200 bg-white p-3 text-left opacity-0 shadow-lg transition duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus:visible group-focus:translate-y-0 group-focus:opacity-100 dark:border-neutral-800 dark:bg-neutral-900">
+                  <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-stone-500 dark:text-neutral-400">
+                    {related.length} project{related.length === 1 ? '' : 's'}
+                  </p>
+                  <ul className="space-y-1 text-xs text-stone-800 dark:text-neutral-200">
+                    {related.map((title) => <li key={title}>{title}</li>)}
+                  </ul>
+                </div>
               )}
             </li>
           )

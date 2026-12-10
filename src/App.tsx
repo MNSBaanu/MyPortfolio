@@ -22,7 +22,6 @@ const Contact = lazy(() => import('./components/sections/Contact'))
 
 function App() {
   const [chatOpen, setChatOpen] = useState(false)
-  const [techFilter, setTechFilter] = useState<string | null>(null)
 
   const toggleChat = useCallback(() => {
     setChatOpen((prev) => {
@@ -33,14 +32,6 @@ function App() {
 
   const closeChat = useCallback(() => setChatOpen(false), [])
 
-  const selectTech = useCallback((tech: string) => {
-    track('Stack Filter', { tech })
-    setTechFilter(tech)
-    requestAnimationFrame(() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' }))
-  }, [])
-
-  const clearFilter = useCallback(() => setTechFilter(null), [])
-
   const memoizedIdentityPanel = useMemo(() => (
     <IdentityPanel chatOpen={chatOpen} onToggleChat={toggleChat} />
   ), [chatOpen, toggleChat])
@@ -49,13 +40,9 @@ function App() {
     <ChatAssistant open={chatOpen} onClose={closeChat} />
   ), [chatOpen, closeChat])
 
-  const memoizedWork = useMemo(() => (
-    <Work techFilter={techFilter} onClearFilter={clearFilter} />
-  ), [techFilter, clearFilter])
+  const memoizedWork = useMemo(() => <Work />, [])
 
-  const memoizedStack = useMemo(() => (
-    <Stack activeTech={techFilter} onSelectTech={selectTech} />
-  ), [techFilter, selectTech])
+  const memoizedStack = useMemo(() => <Stack />, [])
 
   const memoizedSummary = useMemo(() => <Summary />, [])
   const memoizedExperience = useMemo(() => <Experience />, [])

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Github, Pause, Play, X } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { Github, Pause, Play } from 'lucide-react'
 import { brief, personalInfo, projectContext, projects } from '../../data/portfolio'
-import { usesTech } from '../../lib/tech'
 import BriefSection from '../layout/BriefSection'
 import ProjectPost from './ProjectPost'
 
@@ -16,34 +16,16 @@ const toCaseStudy = (project: (typeof projects)[number]) => {
   return { ...project, hook, highlights: rest.slice(0, 3).map((point) => point.replace(/\.$/, '')), context, projectType }
 }
 
-// Editorially summarized projects lead, followed by the other best builds.
-const bestTitles = ['OpenPlan', 'HealthTrack', 'Inside', 'API Playground']
-const allProjects = [...brief.projectSummaries.map((summary) => summary.title), ...bestTitles].flatMap((title) => {
+const bestTitles = ['SmartBee', 'OpenPlan', 'HealthTrack', 'Inside', 'API Playground', 'TransitLK', 'GadgetHub', 'FitZone Fitness Center']
+const allProjects = bestTitles.flatMap((title) => {
   const project = projects.find((item) => item.title === title)
   return project ? [toCaseStudy(project)] : []
 })
 
-const projectsByTechCache = new Map<string, ReturnType<typeof toCaseStudy>[]>()
-
-const getProjectsByTech = (tech: string) => {
-  if (!projectsByTechCache.has(tech)) {
-    projectsByTechCache.set(
-      tech,
-      projects.filter((project) => usesTech(project.tech, tech)).map(toCaseStudy)
-    )
-  }
-  return projectsByTechCache.get(tech)!
-}
-
 export type CaseStudy = ReturnType<typeof toCaseStudy>
 
-type WorkProps = {
-  techFilter: string | null
-  onClearFilter: () => void
-}
-
-export default function Work({ techFilter, onClearFilter }: WorkProps) {
-  const shown = techFilter ? getProjectsByTech(techFilter) : allProjects
+export default function Work() {
+  const shown = allProjects
   const [selected, setSelected] = useState<string | null>(null)
   const active = shown.find((project) => project.title === selected) ?? shown[0]
   const index = active ? shown.indexOf(active) : 0
@@ -59,10 +41,34 @@ export default function Work({ techFilter, onClearFilter }: WorkProps) {
   const sectionRef = useRef<HTMLDivElement>(null)
   const stripRef = useRef<HTMLUListElement>(null)
   const touchStart = useRef<{ x: number; y: number } | null>(null)
+  const lastWheel = useRef(0)
+  const [direction, setDirection] = useState(1)
 
-  const goTo = (target: number) => {
+  const goTo = (target: number, dir = target >= index ? 1 : -1) => {
+    setDirection(dir)
     setSelected(shown[(target + shown.length) % shown.length].title)
     setExpanded(false)
+  }
+
+  const onTouchStart = (event: React.TouchEvent) => {
+    touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }
+  }
+
+  const onTouchEnd = (event: React.TouchEvent) => {
+    const start = touchStart.current
+    touchStart.current = null
+    if (!start) return
+    const dx = event.changedTouches[0].clientX - start.x
+    const dy = event.changedTouches[0].clientY - start.y
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) goTo(index + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1)
+  }
+
+  const onWheel = (event: React.WheelEvent) => {
+    if (Math.abs(event.deltaX) < 30 || Math.abs(event.deltaX) < Math.abs(event.deltaY)) return
+    const now = Date.now()
+    if (now - lastWheel.current < 600) return
+    lastWheel.current = now
+    goTo(index + (event.deltaX > 0 ? 1 : -1), event.deltaX > 0 ? 1 : -1)
   }
 
   useEffect(() => {
@@ -80,18 +86,6 @@ export default function Work({ techFilter, onClearFilter }: WorkProps) {
     strip.scrollTo({ left: item.offsetLeft - strip.clientWidth / 2 + item.clientWidth / 2, behavior: 'smooth' })
   }, [index])
 
-  const onTouchStart = (event: React.TouchEvent) => {
-    touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }
-  }
-
-  const onTouchEnd = (event: React.TouchEvent) => {
-    const start = touchStart.current
-    touchStart.current = null
-    if (!start) return
-    const dx = event.changedTouches[0].clientX - start.x
-    const dy = event.changedTouches[0].clientY - start.y
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) goTo(index + (dx < 0 ? 1 : -1))
-  }
   const [liked, setLiked] = useState<Set<string>>(() => new Set())
   const toggleLike = (title: string) =>
     setLiked((current) => {
@@ -119,18 +113,6 @@ export default function Work({ techFilter, onClearFilter }: WorkProps) {
         </a>
       }
     >
-      {techFilter && (
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-emerald-50 px-4 py-3 text-sm dark:bg-emerald-500/10">
-          <span className="text-emerald-800 dark:text-emerald-300">
-            {shown.length} project{shown.length === 1 ? '' : 's'} using <strong>{techFilter}</strong>
-          </span>
-          <button onClick={onClearFilter} className="inline-flex items-center gap-1 font-medium text-emerald-800 hover:underline dark:text-emerald-300">
-            <X size={14} />
-            Clear filter
-          </button>
-        </div>
-      )}
-
       <ul ref={stripRef} aria-label="Projects" className="relative -mx-1 mb-6 flex gap-4 overflow-x-auto px-1 pb-2 pt-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {shown.map((project, i) => {
           const isActive = project.title === active?.title
@@ -169,8 +151,6 @@ export default function Work({ techFilter, onClearFilter }: WorkProps) {
           onPointerLeave={() => setHovered(false)}
           onFocus={(event) => setFocused(event.target.matches(':focus-visible'))}
           onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}
-          onTouchStart={onTouchStart}
-          onTouchEnd={onTouchEnd}
         >
           <div className="mb-3 flex items-center gap-2">
           {autoPlay && (
@@ -197,13 +177,22 @@ export default function Work({ techFilter, onClearFilter }: WorkProps) {
             ))}
           </div>
           </div>
-          <ProjectPost
+          <motion.div
             key={active.title}
-            project={active}
-            liked={liked.has(active.title)}
-            onToggleLike={() => toggleLike(active.title)}
-            onExpandedChange={setExpanded}
-          />
+            onTouchStart={onTouchStart}
+            onTouchEnd={onTouchEnd}
+            onWheel={onWheel}
+            initial={reduceMotion ? false : { opacity: 0, x: direction * 60 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
+          >
+            <ProjectPost
+              project={active}
+              liked={liked.has(active.title)}
+              onToggleLike={() => toggleLike(active.title)}
+              onExpandedChange={setExpanded}
+            />
+          </motion.div>
         </div>
       )}
     </BriefSection>

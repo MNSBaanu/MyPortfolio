@@ -67,6 +67,7 @@ export default function ProjectPost({ project, liked, onToggleLike, onExpandedCh
           src={project.images[0]}
           alt={`${project.title} cover`}
           decoding="async"
+          draggable={false}
           width={960}
           height={540}
           className="aspect-video w-full object-cover"
