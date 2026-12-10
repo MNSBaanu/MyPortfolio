@@ -313,7 +313,7 @@ export const projectContext: Record<string, ProjectContext> = {
     contribution: 'Contributed across frontend and backend development.',
   },
   HushLines: { collaboration: 'Collaborative project' },
-  HealthTrack: { liveNote: 'Demo may take a minute to wake up' },
+  HealthTrack: { collaboration: 'Team project', contribution: 'Built the Client and Admin modules; a teammate built the Trainer module.', liveNote: 'Demo may take a minute to wake up' },
 }
 
 export const projects = [
