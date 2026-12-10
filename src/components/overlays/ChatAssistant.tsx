@@ -4,7 +4,7 @@ import { RotateCcw, Send, X } from 'lucide-react'
 import { track } from '@vercel/analytics'
 import { personalInfo } from '../../data/portfolio'
 import { answerQuestion, matchOffline } from '../../lib/portfolioAssistant'
-import { useDialog } from '../../hooks/useDialog'
+import { showPanel, useDialog } from '../../hooks/useDialog'
 
 type Message = {
   id: number
@@ -45,7 +45,7 @@ const ChatAssistant = ({ open, onClose }: ChatAssistantProps) => {
   useDialog(dialogRef, onClose, open, false)
 
   useEffect(() => {
-    if (open) dialogRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    if (open) showPanel(dialogRef.current)
   }, [open])
 
   useEffect(() => {
@@ -129,7 +129,7 @@ const ChatAssistant = ({ open, onClose }: ChatAssistantProps) => {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -12 }}
           transition={{ duration: 0.2, ease: 'easeOut' }}
-          className="relative mx-auto w-full scroll-mt-6 overflow-hidden rounded-[28px] border border-stone-200 bg-stone-100 text-stone-900 sm:rounded-[32px] sm:border-[6px] sm:border-neutral-900 sm:shadow-2xl dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 sm:dark:border-neutral-700"
+          className="relative mx-auto flex w-full scroll-mt-6 flex-col overflow-hidden lg:h-[var(--sidebar-h)] rounded-[28px] border border-stone-200 bg-stone-100 text-stone-900 sm:rounded-[32px] sm:border-[6px] sm:border-neutral-900 sm:shadow-2xl dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 sm:dark:border-neutral-700"
         >
           <div aria-hidden="true" className="relative hidden h-8 items-center bg-white px-6 text-xs font-semibold sm:flex dark:bg-neutral-900">
             <span>{clock}</span>
@@ -150,7 +150,7 @@ const ChatAssistant = ({ open, onClose }: ChatAssistantProps) => {
             </button>
           </header>
 
-          <div ref={listRef} role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions" aria-busy={isThinking} className="h-[min(460px,48vh)] space-y-1.5 sm:h-[min(460px,60vh)] overflow-y-auto bg-[radial-gradient(rgba(16,185,129,0.08)_1px,transparent_1px)] bg-[length:14px_14px] px-3 py-3 sm:px-6 dark:bg-[radial-gradient(rgba(52,211,153,0.06)_1px,transparent_1px)]">
+          <div ref={listRef} role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions" aria-busy={isThinking} className="h-[min(460px,48vh)] space-y-1.5 sm:h-[min(460px,60vh)] lg:h-auto lg:min-h-0 lg:flex-1 overflow-y-auto bg-[radial-gradient(rgba(16,185,129,0.08)_1px,transparent_1px)] bg-[length:14px_14px] px-3 py-3 sm:px-6 dark:bg-[radial-gradient(rgba(52,211,153,0.06)_1px,transparent_1px)]">
             <p className="mx-auto mb-2 w-fit rounded-lg bg-white px-3 py-1 text-[11px] uppercase tracking-wide text-stone-500 shadow-sm dark:bg-neutral-900 dark:text-neutral-400">Today</p>
             {messages.map((message, i) => {
               const grouped = messages[i - 1]?.role === message.role

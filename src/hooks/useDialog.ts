@@ -1,5 +1,10 @@
 import { RefObject, useEffect, useRef } from 'react'
 
+export const showPanel = (element: HTMLElement | null) => {
+  if (window.matchMedia('(min-width: 1024px)').matches) window.scrollTo({ top: 0 })
+  else element?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'
 
 export function useDialog(ref: RefObject<HTMLElement>, onClose: () => void, active = true, trap = true) {

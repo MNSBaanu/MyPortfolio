@@ -5,7 +5,7 @@ import toast from 'react-hot-toast'
 import { track } from '@vercel/analytics'
 import { personalInfo } from '../../data/portfolio'
 import { caseStudyPath } from '../../data/caseStudies'
-import { useDialog } from '../../hooks/useDialog'
+import { showPanel, useDialog } from '../../hooks/useDialog'
 import { linkHandler } from '../../lib/router'
 import { analyzeRole, fromKeywords, parseAiReport, reportText, type FitItem, type FitReport } from '../../lib/roleFit'
 
@@ -33,7 +33,7 @@ export default function RoleFit({ isOpen, onClose }: RoleFitProps) {
   useDialog(dialogRef, onClose, isOpen, false)
 
   useEffect(() => {
-    if (isOpen) dialogRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    if (isOpen) showPanel(dialogRef.current)
   }, [isOpen])
 
   const check = async (event: React.FormEvent) => {
@@ -107,7 +107,7 @@ export default function RoleFit({ isOpen, onClose }: RoleFitProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="w-full scroll-mt-6 rounded-[28px] border border-stone-200 bg-white p-5 text-stone-900 sm:p-8 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100"
+            className="w-full scroll-mt-6 overflow-y-auto rounded-[28px] lg:h-[var(--sidebar-h)] border border-stone-200 bg-white p-5 text-stone-900 sm:p-8 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100"
           >
             <div className="flex items-start justify-between gap-4">
               <div>

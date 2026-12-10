@@ -56,7 +56,16 @@ export default function IdentityPanel({ chatOpen, onToggleChat, onOpenFit }: Ide
   const openCV = () => { setCvLoaded(true); setShowCV(true) }
   const [showBar, setShowBar] = useState(false)
   const actionsRef = useRef<HTMLDivElement>(null)
+  const cardRef = useRef<HTMLDivElement>(null)
   const role = experience[0]
+
+  useEffect(() => {
+    const card = cardRef.current
+    if (!card) return
+    const observer = new ResizeObserver(() => document.documentElement.style.setProperty('--sidebar-h', `${card.offsetHeight}px`))
+    observer.observe(card)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     const actions = actionsRef.current
@@ -68,7 +77,7 @@ export default function IdentityPanel({ chatOpen, onToggleChat, onOpenFit }: Ide
 
   return (
     <aside className="lg:sticky lg:top-10 lg:self-start lg:rounded-[28px]">
-      <div className="identity-card rounded-[28px] border border-stone-200 bg-white p-5 sm:p-6 dark:border-neutral-800 dark:bg-neutral-900">
+      <div ref={cardRef} className="identity-card rounded-[28px] border border-stone-200 bg-white p-5 sm:p-6 dark:border-neutral-800 dark:bg-neutral-900">
         <div className="flex items-center justify-between">
           <div className="uppercase">
             <p className="text-[11px] tracking-[0.2em] text-stone-500 dark:text-neutral-400">Portfolio</p>

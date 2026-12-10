@@ -26,6 +26,8 @@ const ProjectPage = lazy(() => import('./components/sections/ProjectPage'))
 
 function App() {
   const [chatOpen, setChatOpen] = useState(false)
+  const [fitOpen, setFitOpen] = useState(false)
+  const [fitLoaded, setFitLoaded] = useState(false)
   const path = usePath()
   const slug = path.match(/^\/projects\/([^/]+)\/?$/)?.[1]
   const studyTitle = slug ? Object.keys(caseStudies).find((title) => caseStudies[title].slug === slug) : undefined
@@ -35,13 +37,12 @@ function App() {
       if (!prev) track('Chat Opened')
       return !prev
     })
+    setFitOpen(false)
   }, [])
 
   const closeChat = useCallback(() => setChatOpen(false), [])
 
-  const [fitOpen, setFitOpen] = useState(false)
-  const [fitLoaded, setFitLoaded] = useState(false)
-  const openFit = useCallback(() => { setFitLoaded(true); setFitOpen(true) }, [])
+  const openFit = useCallback(() => { setFitLoaded(true); setFitOpen(true); setChatOpen(false) }, [])
   const closeFit = useCallback(() => setFitOpen(false), [])
 
   const memoizedIdentityPanel = useMemo(() => (
@@ -86,7 +87,7 @@ function App() {
                     </Suspense>
                   </ErrorBoundary>
                 )}
-                {studyTitle ? (
+                {chatOpen || fitOpen ? null : studyTitle ? (
                   <Suspense fallback={<div className="h-32" />}>
                     <ErrorBoundary><ProjectPage title={studyTitle} /></ErrorBoundary>
                   </Suspense>
