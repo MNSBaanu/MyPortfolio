@@ -5,6 +5,7 @@ import { useTheme } from '../../context/ThemeContext'
 import { linkHandler } from '../../lib/router'
 
 const CVViewer = lazy(() => import('../overlays/CVViewer'))
+const RoleFit = lazy(() => import('../overlays/RoleFit'))
 
 const briefSections = [
   { id: 'summary', title: 'Summary' },
@@ -43,6 +44,9 @@ export default function IdentityPanel({ chatOpen, onToggleChat }: IdentityPanelP
   const [showCV, setShowCV] = useState(false)
   const [cvLoaded, setCvLoaded] = useState(false)
   const openCV = () => { setCvLoaded(true); setShowCV(true) }
+  const [showFit, setShowFit] = useState(false)
+  const [fitLoaded, setFitLoaded] = useState(false)
+  const openFit = () => { setFitLoaded(true); setShowFit(true) }
   const [showBar, setShowBar] = useState(false)
   const actionsRef = useRef<HTMLDivElement>(null)
   const role = experience[0]
@@ -138,6 +142,9 @@ export default function IdentityPanel({ chatOpen, onToggleChat }: IdentityPanelP
             <MessageCircle size={16} />
             Ask my AI assistant about me
           </button>
+          <button onClick={openFit} className={`col-span-2 ${linkClass}`}>
+            Check fit for a role
+          </button>
         </div>
 
         <nav aria-label="Page sections" className="mt-5 hidden border-t border-dashed border-stone-200 pt-3 lg:block dark:border-neutral-800">
@@ -192,6 +199,11 @@ export default function IdentityPanel({ chatOpen, onToggleChat }: IdentityPanelP
       {cvLoaded && (
         <Suspense fallback={null}>
           <CVViewer isOpen={showCV} onClose={() => setShowCV(false)} />
+        </Suspense>
+      )}
+      {fitLoaded && (
+        <Suspense fallback={null}>
+          <RoleFit isOpen={showFit} onClose={() => setShowFit(false)} />
         </Suspense>
       )}
     </aside>

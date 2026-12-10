@@ -4,9 +4,9 @@ import { caseStudyPath } from '../data/caseStudies'
 
 const intro = `${personalInfo.name} is a ${experience[0].title} at ${experience[0].company.split(' - ')[0]}, working across ${experience[0].tech?.join(', ')}. ${brief.promotion}`
 
-const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9+#. ]/g, ' ').replace(/\s+/g, ' ')
+export const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9+#. ]/g, ' ').replace(/\s+/g, ' ')
 const escape = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-const hasTerm = (text: string, term: string) => new RegExp(`(^|[^a-z0-9])${escape(term)}($|[^a-z0-9+#])`).test(text)
+export const hasTerm = (text: string, term: string) => new RegExp(`(^|[^a-z0-9])${escape(term)}($|[^a-z0-9+#])`).test(text)
 const hasAny = (text: string, words: string[]) => words.some((word) => new RegExp(`(^| )${escape(word)}`).test(text))
 const list = (items: string[]) => items.map((item) => `- ${item}`).join('\n')
 const link = (url: string) => (url && url !== '#' ? url : '')
@@ -24,7 +24,7 @@ const projectAliases = projects.map((project) => {
   return { project, aliases: aliases.map((alias) => alias.trim()).filter(Boolean) }
 })
 
-const techTerms = [...new Set([
+export const techTerms = [...new Set([
   ...skillCategories.flatMap((category) => category.skills.map((skill) => skill.name)),
   ...projects.flatMap((project) => project.tech),
   ...experience.flatMap((job) => job.tech ?? []),
