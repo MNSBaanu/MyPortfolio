@@ -1,7 +1,7 @@
 export const personalInfo = {
   name: 'MNSBaanu',
   fullName: 'Sahla Baanu',
-  website: 'https://mnsbaanu-portfolio.vercel.app',
+  website: 'https://mnsbaanu.vercel.app',
   cvFile: '/assets/cv/MNSBaanu_CV.pdf',
   title: 'Junior Software Engineer | Full-Stack Developer',
   description: 'Junior Software Engineer building web, desktop and mobile applications with .NET, React, Next.js and React Native. Based in Kandy, Sri Lanka.',
@@ -414,7 +414,7 @@ export const projects = [
     images: [
       '/assets/projects/my-portfolio.webp',
     ],
-    liveUrl: 'https://mnsbaanu-portfolio.vercel.app',
+    liveUrl: 'https://mnsbaanu.vercel.app',
     githubUrl: 'https://github.com/MNSBaanu/MyPortfolio',
   },
   {

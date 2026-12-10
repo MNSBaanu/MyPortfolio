@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://mnsbaanu-portfolio.vercel.app/sitemap.xml
+Sitemap: https://mnsbaanu.vercel.app/sitemap.xml

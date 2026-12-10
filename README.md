@@ -4,7 +4,7 @@
   
 A modern, responsive personal portfolio website showcasing my skills, projects, education, experience, and certifications.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://mnsbaanu-portfolio.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://mnsbaanu.vercel.app)
 [![GitHub](https://img.shields.io/badge/GitHub-MNSBaanu-181717?style=for-the-badge&logo=github)](https://github.com/MNSBaanu)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-MNS%20Baanu-0A66C2?style=for-the-badge&logo=linkedin)](https://lk.linkedin.com/in/mns-baanu)
 
