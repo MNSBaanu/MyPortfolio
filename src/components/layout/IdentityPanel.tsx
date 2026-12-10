@@ -55,7 +55,7 @@ export default function IdentityPanel({ chatOpen, onToggleChat }: IdentityPanelP
   }, [])
 
   return (
-    <aside className="lg:sticky lg:top-10 lg:self-start">
+    <aside className="no-scrollbar lg:sticky lg:top-10 lg:max-h-[calc(100vh-3.5rem)] lg:self-start lg:overflow-y-auto lg:rounded-[28px]">
       <div className="identity-card rounded-[28px] border border-stone-200 bg-white p-5 sm:p-6 dark:border-neutral-800 dark:bg-neutral-900">
         <div className="flex items-center justify-between">
           <div className="uppercase">
