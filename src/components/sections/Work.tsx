@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Github, Pause, Play } from 'lucide-react'
+import { Github } from 'lucide-react'
 import { brief, featuredProjectTitles, personalInfo, projectContext, projects } from '../../data/portfolio'
 import BriefSection from '../layout/BriefSection'
 import ProjectPost from './ProjectPost'
@@ -28,16 +28,7 @@ export default function Work() {
   const [selected, setSelected] = useState<string | null>(null)
   const active = shown.find((project) => project.title === selected) ?? shown[0]
   const index = active ? shown.indexOf(active) : 0
-  const hasActive = Boolean(active)
-  const [hovered, setHovered] = useState(false)
-  const [expanded, setExpanded] = useState(false)
-  const [inView, setInView] = useState(false)
-  const [focused, setFocused] = useState(false)
-  const [userPaused, setUserPaused] = useState(false)
   const [reduceMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const autoPlay = !reduceMotion && shown.length > 1
-  const paused = userPaused || hovered || focused || expanded || !inView
-  const sectionRef = useRef<HTMLDivElement>(null)
   const stripRef = useRef<HTMLUListElement>(null)
   const touchStart = useRef<{ x: number; y: number } | null>(null)
   const lastWheel = useRef(0)
@@ -46,7 +37,6 @@ export default function Work() {
   const goTo = (target: number, dir = target >= index ? 1 : -1) => {
     setDirection(dir)
     setSelected(shown[(target + shown.length) % shown.length].title)
-    setExpanded(false)
   }
 
   const onTouchStart = (event: React.TouchEvent) => {
@@ -69,14 +59,6 @@ export default function Work() {
     lastWheel.current = now
     goTo(index + (event.deltaX > 0 ? 1 : -1), event.deltaX > 0 ? 1 : -1)
   }
-
-  useEffect(() => {
-    const element = sectionRef.current
-    if (!element) return
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.4 })
-    observer.observe(element)
-    return () => observer.disconnect()
-  },[hasActive])
 
   useEffect(() => {
     const strip = stripRef.current
@@ -144,38 +126,7 @@ export default function Work() {
       </ul>
 
       {active && (
-        <div
-          ref={sectionRef}
-          onPointerEnter={(event) => event.pointerType === 'mouse' && setHovered(true)}
-          onPointerLeave={() => setHovered(false)}
-          onFocus={(event) => setFocused(event.target.matches(':focus-visible'))}
-          onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}
-        >
-          <div className="mb-3 flex items-center gap-2">
-          {autoPlay && (
-            <button
-              type="button"
-              onClick={() => setUserPaused(!userPaused)}
-              aria-label={userPaused ? 'Play project slideshow' : 'Pause project slideshow'}
-              aria-pressed={userPaused}
-              className="-my-3 -ml-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-stone-500 hover:text-stone-900 dark:text-neutral-400 dark:hover:text-white"
-            >
-              {userPaused ? <Play size={14} /> : <Pause size={14} />}
-            </button>
-          )}
-          <div aria-hidden="true" className="flex flex-1 gap-1">
-            {shown.map((project, i) => (
-              <span key={project.title} className="h-[3px] flex-1 overflow-hidden rounded-full bg-stone-300/70 dark:bg-neutral-700">
-                <span
-                  key={`${project.title}-${i === index}`}
-                  onAnimationEnd={i === index ? () => goTo(index + 1) : undefined}
-                  style={i === index && autoPlay ? { animationPlayState: paused ? 'paused' : 'running' } : undefined}
-                  className={`block h-full origin-left rounded-full bg-stone-900 dark:bg-white ${i < index || (i === index && !autoPlay) ? 'scale-x-100' : i === index ? 'story-progress' : 'scale-x-0'}`}
-                />
-              </span>
-            ))}
-          </div>
-          </div>
+        <div>
           <motion.div
             key={active.title}
             onTouchStart={onTouchStart}
@@ -189,7 +140,6 @@ export default function Work() {
               project={active}
               liked={liked.has(active.title)}
               onToggleLike={() => toggleLike(active.title)}
-              onExpandedChange={setExpanded}
             />
           </motion.div>
         </div>
