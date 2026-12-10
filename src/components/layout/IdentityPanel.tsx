@@ -74,8 +74,8 @@ export default function IdentityPanel({ chatOpen, onToggleChat }: IdentityPanelP
             <Sun size={12} aria-hidden="true" className="absolute left-2 hidden text-neutral-400 dark:block" />
             <span className={`relative z-10 flex h-6 w-6 items-center justify-center rounded-full bg-white shadow-[0_2px_6px_rgba(0,0,0,0.25)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${theme === 'dark' ? 'translate-x-6' : 'translate-x-0'}`}>
               {theme === 'dark'
-                ? <Moon size={13} aria-hidden="true" className="fill-indigo-400 text-indigo-500" />
-                : <Sun size={13} aria-hidden="true" className="fill-amber-300 text-amber-500" />}
+                ? <Moon size={13} aria-hidden="true" className="fill-emerald-400 text-emerald-600" />
+                : <Sun size={13} aria-hidden="true" className="fill-emerald-400 text-emerald-600" />}
             </span>
           </button>
         </div>

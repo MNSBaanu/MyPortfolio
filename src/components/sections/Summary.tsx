@@ -1,11 +1,14 @@
 import { brief, education, experience, projects } from '../../data/portfolio'
 import BriefSection from '../layout/BriefSection'
 
+const since = experience[2].period.split(' - ')[0]
+const liveCount = projects.filter((project) => project.liveUrl !== '#').length
+
 const facts = [
-  { label: 'Work mode', value: 'On-site or remote' },
-  { label: 'Building since', value: experience[2].period.split(' - ')[0] },
-  { label: 'Higher Diploma', value: education[1].title.split(' - ')[1] },
-  { label: 'Projects', value: `${projects.length} · ${projects.filter((project) => project.liveUrl !== '#').length} live` },
+  { label: 'Building', value: `${new Date().getFullYear() - Number(since)}+ yrs`, note: `Since ${since}` },
+  { label: 'Projects', value: String(projects.length), note: `${liveCount} live demos` },
+  { label: 'Higher Diploma', value: education[1].title.split(' - ')[1], note: 'Computing & Software Eng.' },
+  { label: 'Work mode', value: 'Flexible', note: 'On-site or remote' },
 ]
 
 export default function Summary() {
@@ -13,11 +16,12 @@ export default function Summary() {
     <BriefSection id="summary" title="Summary" heading="Who I am">
       <p className="text-lg font-medium leading-snug text-stone-700 sm:text-xl dark:text-neutral-200">{brief.pitch}</p>
       <p className="mt-4 max-w-2xl leading-[1.85] text-stone-600 dark:text-neutral-400">{brief.summary}</p>
-      <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[var(--portfolio-line)] bg-[var(--portfolio-line)] sm:grid-cols-4">
-        {facts.map((fact) => (
-          <div key={fact.label} className="bg-stone-50 p-4 dark:bg-neutral-950">
-            <dt className="text-[10px] uppercase tracking-[0.15em] text-stone-500 dark:text-neutral-500">{fact.label}</dt>
-            <dd className="mt-1 text-sm font-semibold tracking-[-0.02em]">{fact.value}</dd>
+      <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {facts.map(({ label, value, note }) => (
+          <div key={label} className="flex flex-col rounded-2xl border border-white/80 bg-white/70 p-4 shadow-[0_6px_20px_-14px_rgba(16,40,29,0.35)] dark:border-white/5 dark:bg-neutral-900/60">
+            <dt className="text-[11px] font-medium text-stone-500 dark:text-neutral-400">{label}</dt>
+            <dd className="text-xl font-semibold tracking-[-0.02em] text-stone-900 dark:text-white">{value}</dd>
+            <dd className="text-xs text-stone-500 dark:text-neutral-500">{note}</dd>
           </div>
         ))}
       </dl>
