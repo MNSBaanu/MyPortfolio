@@ -114,7 +114,7 @@ export function answerQuestion(question: string, history: { role: string; text: 
     return `${personalInfo.name} has worked on ${projects.length} projects (${projects.length - academic} personal, ${academic} academic). ${live.length} have demo links: ${live.map((item) => item.title).join(', ')}. Highlights: ${brief.projectSummaries.map((item) => item.title).join(', ')}. Ask about any project by name for details.`
   }
 
-  if (hasAny(text, ['available', 'location', 'where', 'based', 'remote', 'relocat', 'open to', 'looking'])) {
+  if (hasAny(text, ['available', 'availability', 'location', 'where', 'based', 'remote', 'hybrid', 'relocat', 'open to', 'looking', 'notice', 'start', 'join'])) {
     return `${personalInfo.name} is based in ${personalInfo.location} and is ${personalInfo.availability.toLowerCase()}.`
   }
 

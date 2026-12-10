@@ -1,4 +1,4 @@
-import { brief, education, experience, featuredProjectTitles, projects } from '../../data/portfolio'
+import { brief, education, experience, featuredProjectTitles, hiring, projects } from '../../data/portfolio'
 import BriefSection from '../layout/BriefSection'
 
 const since = experience[2].period.split(' - ')[0]
@@ -8,7 +8,7 @@ const facts = [
   { label: 'Building', value: `${new Date().getFullYear() - Number(since)}+ yrs`, note: `Since ${since}` },
   { label: 'Projects built', value: String(projects.length), note: `${featuredProjectTitles.length} featured, ${liveCount} live` },
   { label: 'Higher Diploma', value: education[1].title.split(' - ')[1], note: 'Computing & Software Eng.' },
-  { label: 'Work mode', value: 'Flexible', note: 'On-site or remote' },
+  { label: 'Work mode', value: hiring.workMode, note: hiring.workModeNote },
 ]
 
 export default function Summary() {

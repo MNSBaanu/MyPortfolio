@@ -1,3 +1,11 @@
+export const hiring = {
+  status: 'Open to roles' as 'Open to roles' | 'Open to the right role' | 'Not looking',
+  notice: '1 month notice',
+  roles: 'Full-stack roles',
+  workMode: 'Flexible',
+  workModeNote: 'On-site, hybrid or remote',
+}
+
 export const personalInfo = {
   name: 'MNSBaanu',
   fullName: 'Sahla Baanu',
@@ -10,7 +18,7 @@ export const personalInfo = {
   email: 'sbaanukghsbio21@gmail.com',
   phone: '+94 76 245 5654',
   location: 'Kandy, Sri Lanka',
-  availability: 'Looking for opportunities near Kandy / Remote',
+  availability: `${hiring.status}: ${hiring.roles.toLowerCase()}, ${hiring.notice}, flexible on work mode (${hiring.workModeNote.toLowerCase()})`,
   social: {
     github: 'https://github.com/MNSBaanu',
     linkedin: 'https://www.linkedin.com/in/mns-baanu',
