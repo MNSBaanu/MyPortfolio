@@ -150,7 +150,7 @@ const ChatAssistant = ({ open, onClose }: ChatAssistantProps) => {
             </button>
           </header>
 
-          <div ref={listRef} role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions" aria-busy={isThinking} className="h-[min(460px,60vh)] space-y-1.5 overflow-y-auto bg-[radial-gradient(rgba(16,185,129,0.08)_1px,transparent_1px)] bg-[length:14px_14px] px-3 py-3 sm:px-6 dark:bg-[radial-gradient(rgba(52,211,153,0.06)_1px,transparent_1px)]">
+          <div ref={listRef} role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions" aria-busy={isThinking} className="h-[min(460px,48vh)] space-y-1.5 sm:h-[min(460px,60vh)] overflow-y-auto bg-[radial-gradient(rgba(16,185,129,0.08)_1px,transparent_1px)] bg-[length:14px_14px] px-3 py-3 sm:px-6 dark:bg-[radial-gradient(rgba(52,211,153,0.06)_1px,transparent_1px)]">
             <p className="mx-auto mb-2 w-fit rounded-lg bg-white px-3 py-1 text-[11px] uppercase tracking-wide text-stone-500 shadow-sm dark:bg-neutral-900 dark:text-neutral-400">Today</p>
             {messages.map((message, i) => {
               const grouped = messages[i - 1]?.role === message.role
