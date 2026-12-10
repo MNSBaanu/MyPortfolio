@@ -4,6 +4,8 @@ import { Github, Globe, Heart, Send } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { track } from '@vercel/analytics'
 import { personalInfo } from '../../data/portfolio'
+import { caseStudyPath } from '../../data/caseStudies'
+import { linkHandler } from '../../lib/router'
 import type { CaseStudy } from './Work'
 
 type ProjectPostProps = {
@@ -18,6 +20,7 @@ export default function ProjectPost({ project, liked, onToggleLike, onExpandedCh
   const [burst, setBurst] = useState(false)
   const hasLive = project.liveUrl !== '#'
   const hasCode = project.githubUrl !== '#'
+  const studyPath = caseStudyPath(project.title)
   const hasMore = project.highlights.length > 0 || Boolean(project.context?.contribution) || project.hook.length > 110
 
   const likeFromImage = () => {
@@ -119,10 +122,19 @@ export default function ProjectPost({ project, liked, onToggleLike, onExpandedCh
           <button type="button" onClick={share} aria-label={`Share ${project.title}`} className={iconButton}>
             <Send size={22} />
           </button>
-          {hasLive && project.context?.liveNote && (
-            <span className="ml-auto text-[11px] text-stone-500 dark:text-neutral-400">{project.context.liveNote}</span>
+          {studyPath && (
+            <a
+              href={studyPath}
+              onClick={linkHandler(studyPath)}
+              className="ml-auto rounded-full border border-stone-200 px-3 py-1.5 text-xs font-medium transition-colors hover:border-stone-900 dark:border-neutral-800 dark:hover:border-neutral-300"
+            >
+              Case study
+            </a>
           )}
         </div>
+        {hasLive && project.context?.liveNote && (
+          <p className="mt-1 text-[11px] text-stone-500 dark:text-neutral-400">{project.context.liveNote}</p>
+        )}
 
         <div className="mt-2 text-sm leading-relaxed">
           <p className={expanded ? '' : 'line-clamp-2'}>

@@ -1,5 +1,6 @@
 import { brief, certifications, education, experience, personalInfo, projectContext, projects, skillCategories } from '../data/portfolio'
 import { usesTech } from './tech'
+import { caseStudyPath } from '../data/caseStudies'
 
 const intro = `${personalInfo.name} is a ${experience[0].title} at ${experience[0].company.split(' - ')[0]}, working across ${experience[0].tech?.join(', ')}. ${brief.promotion}`
 
@@ -32,7 +33,8 @@ const techTerms = [...new Set([
 function describeProject(project: (typeof projects)[number]) {
   const summary = brief.projectSummaries.find((item) => item.title === project.title)
   const context = projectContext[project.title]
-  const links = [link(project.liveUrl) && `Demo: ${project.liveUrl}`, link(project.githubUrl) && `Code: ${project.githubUrl}`].filter(Boolean).join('\n')
+  const study = caseStudyPath(project.title)
+  const links = [link(project.liveUrl) && `Demo: ${project.liveUrl}`, link(project.githubUrl) && `Code: ${project.githubUrl}`, study && `Case study: ${personalInfo.website}${study}`].filter(Boolean).join('\n')
   const details = [context?.collaboration, `Status: ${context?.status ?? 'not specified in the portfolio'}`, context?.contribution && `Contribution: ${context.contribution}`].filter(Boolean).join(' · ')
   return `${project.title} (${project.period})\n${details}\n${summary ? `${summary.hook}\n${list(summary.highlights)}` : project.description}\nTech: ${project.tech.join(', ')}\n${links}`
 }

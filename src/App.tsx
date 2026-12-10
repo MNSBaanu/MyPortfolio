@@ -11,6 +11,8 @@ import IdentityPanel from './components/layout/IdentityPanel'
 import BackgroundOrbs from './components/layout/BackgroundOrbs'
 import ErrorBoundary from './components/layout/ErrorBoundary'
 import Summary from './components/sections/Summary'
+import { caseStudies } from './data/caseStudies'
+import { usePath } from './lib/router'
 
 
 const ChatAssistant = lazy(() => import('./components/overlays/ChatAssistant'))
@@ -19,9 +21,13 @@ const Work = lazy(() => import('./components/sections/Work'))
 const Stack = lazy(() => import('./components/sections/Stack'))
 const Education = lazy(() => import('./components/sections/Education'))
 const Contact = lazy(() => import('./components/sections/Contact'))
+const ProjectPage = lazy(() => import('./components/sections/ProjectPage'))
 
 function App() {
   const [chatOpen, setChatOpen] = useState(false)
+  const path = usePath()
+  const slug = path.match(/^\/projects\/([^/]+)\/?$/)?.[1]
+  const studyTitle = slug ? Object.keys(caseStudies).find((title) => caseStudies[title].slug === slug) : undefined
 
   const toggleChat = useCallback(() => {
     setChatOpen((prev) => {
@@ -67,14 +73,22 @@ function App() {
                     {memoizedChatAssistant}
                   </Suspense>
                 </ErrorBoundary>
-                {memoizedSummary}
-                <Suspense fallback={<div className="h-32" />}>
-                  <ErrorBoundary>{memoizedExperience}</ErrorBoundary>
-                  <ErrorBoundary>{memoizedWork}</ErrorBoundary>
-                  <ErrorBoundary>{memoizedStack}</ErrorBoundary>
-                  <ErrorBoundary>{memoizedEducation}</ErrorBoundary>
-                  <ErrorBoundary>{memoizedContact}</ErrorBoundary>
-                </Suspense>
+                {studyTitle ? (
+                  <Suspense fallback={<div className="h-32" />}>
+                    <ErrorBoundary><ProjectPage title={studyTitle} /></ErrorBoundary>
+                  </Suspense>
+                ) : (
+                  <>
+                    {memoizedSummary}
+                    <Suspense fallback={<div className="h-32" />}>
+                      <ErrorBoundary>{memoizedExperience}</ErrorBoundary>
+                      <ErrorBoundary>{memoizedWork}</ErrorBoundary>
+                      <ErrorBoundary>{memoizedStack}</ErrorBoundary>
+                      <ErrorBoundary>{memoizedEducation}</ErrorBoundary>
+                      <ErrorBoundary>{memoizedContact}</ErrorBoundary>
+                    </Suspense>
+                  </>
+                )}
                 <p className="py-4 text-center text-xs text-stone-500 dark:text-neutral-500">
                   © {new Date().getFullYear()} {personalInfo.name}
                 </p>

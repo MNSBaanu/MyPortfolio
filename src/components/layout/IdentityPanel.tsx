@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { FileText, Github, Linkedin, Mail, MapPin, MessageCircle, Moon, Sun } from 'lucide-react'
 import { experience, personalInfo } from '../../data/portfolio'
 import { useTheme } from '../../context/ThemeContext'
+import { linkHandler } from '../../lib/router'
 
 const CVViewer = lazy(() => import('../overlays/CVViewer'))
 
@@ -144,7 +145,10 @@ export default function IdentityPanel({ chatOpen, onToggleChat }: IdentityPanelP
             {briefSections.map((section, i) => (
               <li key={section.id}>
                 <a
-                  href={`#${section.id}`}
+                  href={`/#${section.id}`}
+                  onClick={(event) => {
+                    if (window.location.pathname !== '/') linkHandler('/', () => document.getElementById(section.id)?.scrollIntoView())(event)
+                  }}
                   className="flex items-baseline gap-3 rounded-lg px-2 py-1 text-sm text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white"
                 >
                   <span className="text-xs text-stone-400 dark:text-neutral-500">{String(i + 1).padStart(2, '0')}</span>
