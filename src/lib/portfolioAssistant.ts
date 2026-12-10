@@ -32,7 +32,7 @@ const techTerms = [...new Set([
 function describeProject(project: (typeof projects)[number]) {
   const summary = brief.projectSummaries.find((item) => item.title === project.title)
   const context = projectContext[project.title]
-  const links = [link(project.liveUrl) && `Demo: ${project.liveUrl}`, `Code: ${project.githubUrl}`].filter(Boolean).join('\n')
+  const links = [link(project.liveUrl) && `Demo: ${project.liveUrl}`, link(project.githubUrl) && `Code: ${project.githubUrl}`].filter(Boolean).join('\n')
   const details = [context?.collaboration, `Status: ${context?.status ?? 'not specified in the portfolio'}`, context?.contribution && `Contribution: ${context.contribution}`].filter(Boolean).join(' · ')
   return `${project.title} (${project.period})\n${details}\n${summary ? `${summary.hook}\n${list(summary.highlights)}` : project.description}\nTech: ${project.tech.join(', ')}\n${links}`
 }

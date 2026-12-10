@@ -40,7 +40,7 @@ assert.match(answerQuestion('Which projects use .NET?'), /GadgetHub/)
 assert.match(answerQuestion('Which projects are completed?'), /ShareLanka/)
 assert.match(answerQuestion('Which projects are in development?'), /LocalGro/)
 assert.match(answerQuestion('Compare SmartBee and ShareLanka'), /SmartBee[\s\S]*ShareLanka/)
-assert.match(matchOffline('Experience with .NET required'), /2 projects/)
+assert.match(matchOffline('Experience with .NET required'), /3 projects/)
 assert.match(matchOffline('Experience with COBOL required'), /doesn't name technologies/)
 
 const { default: handler } = load('api/chat.ts')

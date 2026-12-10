@@ -17,6 +17,7 @@ export default function ProjectPost({ project, liked, onToggleLike, onExpandedCh
   const [expanded, setExpanded] = useState(false)
   const [burst, setBurst] = useState(false)
   const hasLive = project.liveUrl !== '#'
+  const hasCode = project.githubUrl !== '#'
   const hasMore = project.highlights.length > 0 || Boolean(project.context?.contribution) || project.hook.length > 110
 
   const likeFromImage = () => {
@@ -26,7 +27,7 @@ export default function ProjectPost({ project, liked, onToggleLike, onExpandedCh
   }
 
   const share = async () => {
-    const url = hasLive ? project.liveUrl : project.githubUrl
+    const url = hasLive ? project.liveUrl : hasCode ? project.githubUrl : personalInfo.website
     track('Project Link', { project: project.title, link: 'share' })
     try {
       if (navigator.share) await navigator.share({ title: project.title, url })
@@ -90,16 +91,18 @@ export default function ProjectPost({ project, liked, onToggleLike, onExpandedCh
           <button type="button" onClick={onToggleLike} aria-pressed={liked} aria-label={liked ? 'Unlike' : 'Like'} className={iconButton}>
             <Heart size={24} className={liked ? 'fill-red-500 text-red-500' : ''} />
           </button>
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${project.title} code on GitHub`}
-            onClick={() => track('Project Link', { project: project.title, link: 'code' })}
-            className={iconButton}
-          >
-            <Github size={24} />
-          </a>
+          {hasCode && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.title} code on GitHub`}
+              onClick={() => track('Project Link', { project: project.title, link: 'code' })}
+              className={iconButton}
+            >
+              <Github size={24} />
+            </a>
+          )}
           {hasLive && (
             <a
               href={project.liveUrl}

@@ -314,6 +314,58 @@ export const projectContext: Record<string, ProjectContext> = {
 
 export const projects = [
   {
+    title: 'OpenPlan',
+    description: 'A free project planner that runs entirely in the browser, with no account, install or licence. Plan tasks with dependencies, lag, milestones and deadlines on a draggable Gantt chart, see the critical path and slack, and manage resources, workload levelling, baselines, earned value and budgets with 11 built-in reports. Draws network, WBS and team diagrams, imports and exports Excel, CSV and Microsoft Project XML, works offline, and supports optional end-to-end encrypted live editing.',
+    tech: ['React', 'TypeScript', 'Vite', 'Zustand', 'Yjs'],
+    period: 'Sep 2026 – Present',
+    academic: false,
+    badge: 'Personal',
+    images: [
+      '/assets/projects/open-plan.webp',
+    ],
+    liveUrl: 'https://openplan-xi.vercel.app',
+    githubUrl: 'https://github.com/MNSBaanu/OpenPlan',
+  },
+  {
+    title: 'HealthTrack',
+    description: 'A health and fitness journal for clients, trainers and admins, built with ASP.NET Core 8 MVC and PostgreSQL. Clients log workouts, meals and weight, track BMI and progress charts, follow assigned plans, book consultations and export their data as PDF or CSV. Trainers build workout and diet plans and manage appointments, while admins manage users, assign trainers, send broadcasts and review reports and audit logs. Uses ASP.NET Core Identity with two-factor authentication and runs in Docker.',
+    tech: ['ASP.NET Core', 'C#', 'PostgreSQL', 'Entity Framework Core', 'Chart.js', 'Docker'],
+    period: 'Sep 2026 – Present',
+    academic: false,
+    badge: 'Personal',
+    images: [
+      '/assets/projects/health-track.webp',
+    ],
+    liveUrl: 'https://healthtrack-mw4l.onrender.com',
+    githubUrl: 'https://github.com/MNSBaanu/HealthTrack',
+  },
+  {
+    title: 'API Playground',
+    description: 'A fully client-side API testing playground, a lightweight in-browser alternative to Postman with no backend or account. Send GET, POST, PUT, PATCH and DELETE requests with custom headers and JSON bodies, organise saved requests into collections, define environments with {{VAR}} variables, chain requests by extracting values from responses, run whole collections, and compare past responses side by side with a JSON diff.',
+    tech: ['React', 'TypeScript', 'TanStack Start', 'Tailwind CSS'],
+    period: 'Jul 2026 – Sep 2026',
+    academic: false,
+    badge: 'Personal',
+    images: [
+      '/assets/projects/api-playground.webp',
+    ],
+    liveUrl: 'https://apiplay.lovable.app',
+    githubUrl: 'https://github.com/MNSBaanu/API_Playground',
+  },
+  {
+    title: 'Inside',
+    description: 'An interior design marketplace that connects clients and designers in one workflow. Clients browse designer portfolios, build moodboards that turn into editable briefs with an optional Gemini brief assistant, and hire designers through requests, invites and proposals. Projects move through staged workspaces from proposal to completion with files, tasks, live chat and reviews, and milestones are paid through Stripe test-mode checkout. Includes a shop, verification, moderation and admin analytics, with web and mobile apps.',
+    tech: ['Next.js', 'React Native', 'NestJS', 'PostgreSQL', 'Stripe', 'Cloudinary'],
+    period: 'May 2026 – Present',
+    academic: false,
+    badge: 'Personal',
+    images: [
+      '/assets/projects/inside.webp',
+    ],
+    liveUrl: 'https://www.insidesign.me',
+    githubUrl: 'https://github.com/MNSBaanu/Inside',
+  },
+  {
     title: 'AromaCafe POS',
     description: 'A desktop Point of Sale application built for café operations with Electron, React, Vite, and SQLite. It runs fully offline with no server dependency, featuring a product catalog with stock management, cart and checkout with automatic change calculation, and sales history with itemized receipts. Styled with Tailwind CSS and packaged as a standalone desktop build.',
     tech: ['Electron', 'React', 'Vite', 'SQLite', 'Tailwind CSS'],
@@ -349,7 +401,7 @@ export const projects = [
     images: [
       '/assets/projects/smart-bee.webp',
     ],
-    liveUrl: '#',
+    liveUrl: 'https://smartbee-assist.vercel.app',
     githubUrl: 'https://github.com/MNSBaanu/SmartBee',
   },
   {
@@ -405,19 +457,6 @@ export const projects = [
     githubUrl: 'https://github.com/MNSBaanu/Gather',
   },
   {
-    title: 'My Portfolio',
-    description: 'A modern, responsive personal portfolio website built with React, TypeScript, Vite, and Tailwind CSS. Features smooth animations with Framer Motion, a project showcase with image carousels, CV viewer with PDF download, contact form via EmailJS, SEO optimization, and PWA support for offline access. Deployed on Vercel.',
-    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Vite', 'EmailJS'],
-    period: 'Nov 2025 – Present',
-    academic: false,
-    badge: 'Personal',
-    images: [
-      '/assets/projects/my-portfolio.webp',
-    ],
-    liveUrl: 'https://mnsbaanu.vercel.app',
-    githubUrl: 'https://github.com/MNSBaanu/MyPortfolio',
-  },
-  {
     title: 'FitZone Fitness Center',
     description: 'A fitness center web application built with React 19, Vite, and React Router that lets users explore classes, connect with trainers, register for memberships, and manage sessions online. Includes dedicated dashboards for customers, staff, and admins with role-based access, plus public pages for services, trainers, membership plans, blog, and contact. Deployed to GitHub Pages via GitHub Actions.',
     tech: ['React', 'Vite', 'React Router', 'CSS3', 'JavaScript'],
@@ -441,7 +480,7 @@ export const projects = [
       '/assets/projects/restaurant.webp',
     ],
     liveUrl: '#',
-    githubUrl: 'https://github.com/MNSBaanu/Restaurant',
+    githubUrl: 'https://github.com/MNSBaanu/Savoria',
   },
   {
     title: 'WeatherApp',
@@ -480,7 +519,7 @@ export const projects = [
       '/assets/projects/hush-lines.webp',
     ],
     liveUrl: '#',
-    githubUrl: 'https://github.com/MNSBaanu/HushLines',
+    githubUrl: '#',
   },
   {
     title: 'TransitLK',
@@ -491,7 +530,7 @@ export const projects = [
     images: [
       '/assets/projects/transit-lk.webp',
     ],
-    liveUrl: '#',
+    liveUrl: 'https://transit-lk-one.vercel.app',
     githubUrl: 'https://github.com/MNSBaanu/TransitLK',
   },
   {
@@ -515,7 +554,7 @@ export const projects = [
     images: [
       '/assets/projects/echo-sphere.webp',
     ],
-    liveUrl: '#',
+    liveUrl: 'https://mnsbaanu.github.io/EchoSphere/',
     githubUrl: 'https://github.com/MNSBaanu/EchoSphere',
   },
   {
@@ -528,7 +567,7 @@ export const projects = [
       '/assets/projects/share-lanka.webp',
     ],
     liveUrl: '#',
-    githubUrl: 'https://github.com/MNSBaanu/Share_Lanka',
+    githubUrl: '#',
   },
   {
     title: 'GadgetHub',
@@ -539,7 +578,7 @@ export const projects = [
     images: [
       '/assets/projects/gadget-hub.webp',
     ],
-    liveUrl: '#',
+    liveUrl: 'https://gadgethub.runasp.net',
     githubUrl: 'https://github.com/MNSBaanu/GadgetHub',
   },
   {
