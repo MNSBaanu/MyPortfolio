@@ -1,8 +1,16 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { FileText, Github, Linkedin, Mail, MapPin, MessageCircle, Moon, Sun } from 'lucide-react'
-import { experience, personalInfo } from '../../data/portfolio'
+import { FileText, MapPin, MessageCircle, Moon, Sun } from 'lucide-react'
+import { GithubIcon, GmailIcon, LinkedinIcon } from './BrandIcons'
+import { experience, hiring, personalInfo } from '../../data/portfolio'
 import { useTheme } from '../../context/ThemeContext'
 import { linkHandler } from '../../lib/router'
+
+const tones = {
+  'Open to roles': { text: 'text-emerald-700 dark:text-emerald-400', dot: 'bg-emerald-500' },
+  'Open to the right role': { text: 'text-amber-700 dark:text-amber-400', dot: 'bg-amber-500' },
+  'Not looking': { text: 'text-stone-600 dark:text-neutral-400', dot: 'bg-stone-400' },
+}
+const statusTone = tones[hiring.status]
 
 const CVViewer = lazy(() => import('../overlays/CVViewer'))
 const RoleFit = lazy(() => import('../overlays/RoleFit'))
@@ -20,6 +28,8 @@ const kandyTime = () => new Date().toLocaleTimeString('en-US', { hour: 'numeric'
 
 const updated = new Date(__BUILD_DATE__).toLocaleString('en-US', { month: 'short', year: 'numeric' })
 
+const compactLink =
+  'col-span-2 flex items-center justify-center gap-1.5 rounded-xl border border-stone-200 px-2 py-2.5 text-sm font-medium text-stone-700 transition-colors hover:border-stone-900 hover:text-stone-900 dark:border-neutral-700 dark:text-neutral-300 dark:hover:border-neutral-300 dark:hover:text-white'
 const linkClass =
   'flex items-center justify-center gap-2 rounded-xl border border-stone-200 px-3 py-2.5 text-sm font-medium text-stone-700 transition-colors hover:border-stone-900 hover:text-stone-900 dark:border-neutral-700 dark:text-neutral-300 dark:hover:border-neutral-300 dark:hover:text-white'
 
@@ -60,7 +70,7 @@ export default function IdentityPanel({ chatOpen, onToggleChat }: IdentityPanelP
   }, [])
 
   return (
-    <aside className="no-scrollbar lg:sticky lg:top-10 lg:max-h-[calc(100vh-3.5rem)] lg:self-start lg:overflow-y-auto lg:rounded-[28px]">
+    <aside className="lg:sticky lg:top-10 lg:self-start lg:rounded-[28px]">
       <div className="identity-card rounded-[28px] border border-stone-200 bg-white p-5 sm:p-6 dark:border-neutral-800 dark:bg-neutral-900">
         <div className="flex items-center justify-between">
           <div className="uppercase">
@@ -101,53 +111,58 @@ export default function IdentityPanel({ chatOpen, onToggleChat }: IdentityPanelP
         </div>
 
         <div className="mt-5 space-y-2 text-sm">
-          <p className="flex items-center gap-2 font-medium text-emerald-700 dark:text-emerald-400">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            Open to new roles
-          </p>
+          <div>
+            <p className={`flex items-center gap-2 font-medium ${statusTone.text}`}>
+              <span className="relative flex h-2 w-2">
+                {hiring.status === 'Open to roles' && <span className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 ${statusTone.dot}`} />}
+                <span className={`relative inline-flex h-2 w-2 rounded-full ${statusTone.dot}`} />
+              </span>
+              {hiring.status}
+            </p>
+            {hiring.status !== 'Not looking' && (
+              <p className="ml-4 text-stone-600 dark:text-neutral-400">{hiring.roles} · {hiring.notice}</p>
+            )}
+          </div>
           <p className="flex items-center gap-2 text-stone-600 dark:text-neutral-400">
             <MapPin size={14} className="shrink-0" />
             {personalInfo.location} · <LocalTime /> local time
           </p>
         </div>
 
-        <div ref={actionsRef} className="mt-6 grid grid-cols-2 gap-2">
+        <div ref={actionsRef} className="mt-5 grid grid-cols-6 gap-2">
           <button
             onClick={openCV}
-            className="col-span-2 flex items-center justify-center gap-2 rounded-xl bg-stone-900 px-4 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-85 dark:bg-white dark:text-black"
+            className="col-span-6 flex items-center justify-center gap-2 rounded-xl bg-stone-900 px-4 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-85 dark:bg-white dark:text-black"
           >
             <FileText size={16} />
             View CV
           </button>
-          <a href={`mailto:${personalInfo.email}`} className={`col-span-2 ${linkClass}`}>
-            <Mail size={16} />
-            Email me
+          <a href={`mailto:${personalInfo.email}`} className={compactLink}>
+            <GmailIcon />
+            Email
           </a>
-          <a href={personalInfo.social.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>
-            <Linkedin size={16} />
+          <a href={personalInfo.social.linkedin} target="_blank" rel="noopener noreferrer" className={compactLink}>
+            <LinkedinIcon />
             LinkedIn
           </a>
-          <a href={personalInfo.social.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
-            <Github size={16} />
+          <a href={personalInfo.social.github} target="_blank" rel="noopener noreferrer" className={compactLink}>
+            <GithubIcon />
             GitHub
           </a>
           <button
             onClick={onToggleChat}
             aria-expanded={chatOpen}
-            className="col-span-2 flex items-center justify-center gap-2 rounded-xl border border-dashed border-emerald-500/60 px-3 py-2.5 text-sm font-medium text-emerald-700 transition-colors hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-500/10"
+            className="col-span-3 flex items-center justify-center gap-2 rounded-xl border border-dashed border-emerald-500/60 px-3 py-2.5 text-sm font-medium text-emerald-700 transition-colors hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-500/10"
           >
             <MessageCircle size={16} />
-            Ask my AI assistant about me
+            Ask my AI
           </button>
-          <button onClick={openFit} className={`col-span-2 ${linkClass}`}>
-            Check fit for a role
+          <button onClick={openFit} className={`col-span-3 ${linkClass}`}>
+            Check role fit
           </button>
         </div>
 
-        <nav aria-label="Page sections" className="mt-5 hidden border-t border-dashed border-stone-200 pt-3 lg:block dark:border-neutral-800">
+        <nav aria-label="Page sections" className="mt-4 hidden border-t border-dashed border-stone-200 pt-3 lg:block dark:border-neutral-800 [@media(max-height:680px)]:!hidden">
           <ol>
             {briefSections.map((section, i) => (
               <li key={section.id}>
@@ -181,7 +196,7 @@ export default function IdentityPanel({ chatOpen, onToggleChat }: IdentityPanelP
             View CV
           </button>
           <a href={`mailto:${personalInfo.email}`} tabIndex={showBar ? 0 : -1} className={`flex-1 ${linkClass} bg-white dark:bg-neutral-900`}>
-            <Mail size={16} />
+            <GmailIcon />
             Email me
           </a>
           <button
