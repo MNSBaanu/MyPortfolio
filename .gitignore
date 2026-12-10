@@ -96,3 +96,6 @@ playwright-report/
 
 # ── AI agent notes ────────────────────────────────────────────
 .jules/
+
+# Raw project screenshots (optimised copies live in public/assets/projects)
+/screenshots/
