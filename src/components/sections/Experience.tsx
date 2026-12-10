@@ -1,4 +1,3 @@
-import { TrendingUp } from 'lucide-react'
 import { brief, experience } from '../../data/portfolio'
 import BriefSection from '../layout/BriefSection'
 
@@ -24,11 +23,6 @@ export default function Experience() {
           </li>
         ))}
       </ol>
-
-      <p className="mt-5 inline-flex items-center gap-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300">
-        <TrendingUp size={15} className="shrink-0" />
-        {brief.promotion}
-      </p>
 
       <p className="mt-5 max-w-2xl leading-relaxed text-stone-600 dark:text-neutral-400">{brief.workSummary}</p>
 
