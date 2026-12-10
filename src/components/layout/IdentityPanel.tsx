@@ -13,7 +13,6 @@ const tones = {
 const statusTone = tones[hiring.status]
 
 const CVViewer = lazy(() => import('../overlays/CVViewer'))
-const RoleFit = lazy(() => import('../overlays/RoleFit'))
 
 const briefSections = [
   { id: 'summary', title: 'Summary' },
@@ -36,6 +35,7 @@ const linkClass =
 type IdentityPanelProps = {
   chatOpen: boolean
   onToggleChat: () => void
+  onOpenFit: () => void
 }
 
 function LocalTime() {
@@ -49,14 +49,11 @@ function LocalTime() {
   return <>{time}</>
 }
 
-export default function IdentityPanel({ chatOpen, onToggleChat }: IdentityPanelProps) {
+export default function IdentityPanel({ chatOpen, onToggleChat, onOpenFit }: IdentityPanelProps) {
   const { theme, toggleTheme } = useTheme()
   const [showCV, setShowCV] = useState(false)
   const [cvLoaded, setCvLoaded] = useState(false)
   const openCV = () => { setCvLoaded(true); setShowCV(true) }
-  const [showFit, setShowFit] = useState(false)
-  const [fitLoaded, setFitLoaded] = useState(false)
-  const openFit = () => { setFitLoaded(true); setShowFit(true) }
   const [showBar, setShowBar] = useState(false)
   const actionsRef = useRef<HTMLDivElement>(null)
   const role = experience[0]
@@ -157,7 +154,7 @@ export default function IdentityPanel({ chatOpen, onToggleChat }: IdentityPanelP
             <MessageCircle size={16} />
             Ask my AI
           </button>
-          <button onClick={openFit} className={`col-span-3 ${linkClass}`}>
+          <button onClick={onOpenFit} className={`col-span-3 ${linkClass}`}>
             Check role fit
           </button>
         </div>
@@ -214,11 +211,6 @@ export default function IdentityPanel({ chatOpen, onToggleChat }: IdentityPanelP
       {cvLoaded && (
         <Suspense fallback={null}>
           <CVViewer isOpen={showCV} onClose={() => setShowCV(false)} />
-        </Suspense>
-      )}
-      {fitLoaded && (
-        <Suspense fallback={null}>
-          <RoleFit isOpen={showFit} onClose={() => setShowFit(false)} />
         </Suspense>
       )}
     </aside>

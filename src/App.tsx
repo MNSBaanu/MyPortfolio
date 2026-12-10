@@ -16,6 +16,7 @@ import { usePath } from './lib/router'
 
 
 const ChatAssistant = lazy(() => import('./components/overlays/ChatAssistant'))
+const RoleFit = lazy(() => import('./components/overlays/RoleFit'))
 const Experience = lazy(() => import('./components/sections/Experience'))
 const Work = lazy(() => import('./components/sections/Work'))
 const Stack = lazy(() => import('./components/sections/Stack'))
@@ -38,9 +39,14 @@ function App() {
 
   const closeChat = useCallback(() => setChatOpen(false), [])
 
+  const [fitOpen, setFitOpen] = useState(false)
+  const [fitLoaded, setFitLoaded] = useState(false)
+  const openFit = useCallback(() => { setFitLoaded(true); setFitOpen(true) }, [])
+  const closeFit = useCallback(() => setFitOpen(false), [])
+
   const memoizedIdentityPanel = useMemo(() => (
-    <IdentityPanel chatOpen={chatOpen} onToggleChat={toggleChat} />
-  ), [chatOpen, toggleChat])
+    <IdentityPanel chatOpen={chatOpen} onToggleChat={toggleChat} onOpenFit={openFit} />
+  ), [chatOpen, toggleChat, openFit])
 
   const memoizedChatAssistant = useMemo(() => (
     <ChatAssistant open={chatOpen} onClose={closeChat} />
@@ -73,6 +79,13 @@ function App() {
                     {memoizedChatAssistant}
                   </Suspense>
                 </ErrorBoundary>
+                {fitLoaded && (
+                  <ErrorBoundary>
+                    <Suspense fallback={null}>
+                      <RoleFit isOpen={fitOpen} onClose={closeFit} />
+                    </Suspense>
+                  </ErrorBoundary>
+                )}
                 {studyTitle ? (
                   <Suspense fallback={<div className="h-32" />}>
                     <ErrorBoundary><ProjectPage title={studyTitle} /></ErrorBoundary>

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
 import toast from 'react-hot-toast'
@@ -27,15 +26,14 @@ function downloadPdf(text: string) {
 type RoleFitProps = { isOpen: boolean; onClose: () => void }
 
 export default function RoleFit({ isOpen, onClose }: RoleFitProps) {
-  const dialogRef = useRef<HTMLDivElement>(null)
+  const dialogRef = useRef<HTMLElement>(null)
   const [jobDescription, setJobDescription] = useState('')
   const [fit, setFit] = useState<FitReport | null | undefined>(undefined)
   const [loading, setLoading] = useState(false)
-  useDialog(dialogRef, onClose, isOpen)
+  useDialog(dialogRef, onClose, isOpen, false)
 
   useEffect(() => {
-    document.body.style.overflow = isOpen ? 'hidden' : 'unset'
-    return () => { document.body.style.overflow = 'unset' }
+    if (isOpen) dialogRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }, [isOpen])
 
   const check = async (event: React.FormEvent) => {
@@ -99,28 +97,17 @@ export default function RoleFit({ isOpen, onClose }: RoleFitProps) {
   const button = 'rounded-full px-4 py-2 text-sm font-medium transition-colors'
   const heading = 'text-xs font-semibold uppercase tracking-wide text-stone-500 dark:text-neutral-400'
 
-  return createPortal(
-    <AnimatePresence>
+  return (
+    <AnimatePresence initial={false}>
       {isOpen && (
-        <motion.div
-          key="role-fit"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[200] flex items-end justify-center bg-black/60 backdrop-blur-sm sm:items-center sm:p-4"
-          onClick={onClose}
-        >
-          <motion.div
-            initial={{ y: '100%' }}
-            animate={{ y: 0 }}
-            exit={{ y: '100%' }}
-            transition={{ type: 'spring', stiffness: 320, damping: 34 }}
+          <motion.section
             ref={dialogRef}
-            role="dialog"
-            aria-modal="true"
             aria-labelledby="role-fit-title"
-            onClick={(event) => event.stopPropagation()}
-            className="max-h-[92vh] w-full overflow-y-auto rounded-t-[28px] bg-white p-5 text-stone-900 shadow-2xl sm:max-w-xl sm:rounded-[28px] sm:p-7 dark:bg-neutral-900 dark:text-neutral-100"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className="w-full scroll-mt-6 rounded-[28px] border border-stone-200 bg-white p-5 text-stone-900 sm:p-8 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -210,10 +197,8 @@ export default function RoleFit({ isOpen, onClose }: RoleFitProps) {
                 </div>
               </div>
             )}
-          </motion.div>
-        </motion.div>
+          </motion.section>
       )}
-    </AnimatePresence>,
-    document.body,
+    </AnimatePresence>
   )
 }
