@@ -52,7 +52,7 @@ type StackProps = {
 export default function Stack({ activeTech, onSelectTech }: StackProps) {
   return (
     <BriefSection id="stack" title="Stack" heading="What I use">
-      <ul aria-label="Technologies" className="flex flex-wrap justify-center gap-x-3 gap-y-5">
+      <ul aria-label="Technologies" className="mx-auto flex max-w-[520px] flex-wrap justify-center gap-x-3 gap-y-5">
         {allTech.map((item) => {
           const count = techCounts.get(item) || 0
           const active = activeTech === item
@@ -76,7 +76,7 @@ export default function Stack({ activeTech, onSelectTech }: StackProps) {
                   {tile}
                 </button>
               ) : (
-                <div title={`${item} is not used in the listed projects`} className="flex flex-col items-center gap-1.5 opacity-60">{tile}</div>
+                <div title={`${item} is not used in the listed projects`} className="flex flex-col items-center gap-1.5">{tile}</div>
               )}
             </li>
           )
