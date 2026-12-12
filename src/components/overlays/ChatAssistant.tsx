@@ -19,11 +19,22 @@ const suggestions = ['What did they contribute to ShareLanka?', 'Which projects 
 
 const welcome = (): Message => ({ id: 1, role: 'assistant', time: now(), text: `Hi! I’m ${personalInfo.name}'s portfolio assistant. Ask about projects, contributions, skills or experience. You can also compare a job description with the portfolio.` })
 
+const safeHref = (value: string) => {
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null
+  } catch {
+    return null
+  }
+}
+
 function AnswerText({ text }: { text: string }) {
   return <>{text.split(/(https?:\/\/[^\s<>"']+)/g).map((part, index) => {
     if (!/^https?:\/\//.test(part)) return part
     const url = part.replace(/[.,;!?)]+$/, '')
-    return <span key={index}><a href={url} target="_blank" rel="noopener noreferrer" className="break-all text-emerald-700 underline decoration-emerald-500/50 underline-offset-2 dark:text-emerald-400">{url}</a>{part.slice(url.length)}</span>
+    const href = safeHref(url)
+    if (!href) return part
+    return <span key={index}><a href={href} target="_blank" rel="noopener noreferrer" className="break-all text-emerald-700 underline decoration-emerald-500/50 underline-offset-2 dark:text-emerald-400">{url}</a>{part.slice(url.length)}</span>
   })}</>
 }
 
